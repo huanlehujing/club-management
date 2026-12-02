@@ -1,0 +1,30 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">社团目录</view>
+    <view class="ui-hero-sub">可以加入多个社团，也可以不加入社团直接报名活动</view>
+  </view>
+
+  <view class="search-bar">
+    <view class="search-icon"></view>
+    <input class="search-input" placeholder="搜索社团名称或简介" placeholder-class="search-placeholder" value="{{searchValue}}" bindinput="onSearchInput" confirm-type="search" />
+    <view wx:if="{{searchValue}}" class="search-clear" bindtap="onSearchClear">×</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">正在加载社团…</view>
+  <view wx:elif="{{error}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+  <view wx:elif="{{!clubs.length}}" class="empty-state">
+    <view class="empty-title">{{keyword ? '没有找到相关社团' : '暂时没有社团'}}</view>
+    <view>{{keyword ? '换个关键词试试，或清空搜索查看全部社团。' : '请联系超级管理员创建社团。'}}</view>
+    <view wx:if="{{keyword}}" class="btn-secondary btn-small empty-btn" bindtap="onSearchClear">清空搜索</view>
+  </view>
+
+  <view wx:else>
+    <view wx:for="{{clubs}}" wx:key="id" class="list-item" data-id="{{item.id}}" bindtap="onClubTap" hover-class="item-hover">
+      <view class="list-item-title">{{item.name}}</view>
+      <view class="list-item-meta">{{item.description || "这个社团还没有填写简介"}}</view>
+      <view class="club-footer">
+        <text class="tag {{item.status === 'active' ? '' : 'tag-warn'}}">{{item.statusText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

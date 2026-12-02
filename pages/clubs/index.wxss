@@ -1,0 +1,7 @@
+.club-footer {
+  margin-top: 14rpx;
+}
+
+.item-hover {
+  background: #f7faf8;
+}

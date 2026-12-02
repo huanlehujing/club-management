@@ -1,0 +1,23 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">我的报名</view>
+    <view class="ui-hero-sub">报名、请假和审核结果都在这里</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">正在加载…</view>
+  <view wx:elif="{{error}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+  <view wx:elif="{{!items.length}}" class="empty-state">
+    <view class="empty-title">还没有报名记录</view>
+    <view>去活动页看看感兴趣的活动吧。</view>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="list-item" data-id="{{item.activityId}}" bindtap="onActivityTap" hover-class="item-hover">
+    <view class="item-top">
+      <view class="list-item-title">{{item.activity.title}}</view>
+      <text class="tag {{item.status === 'approved' ? '' : item.status === 'pending' ? 'tag-warn' : 'tag-danger'}}">{{item.statusText}}</text>
+    </view>
+    <view class="list-item-meta">{{item.startTimeText}} · {{item.activity.location}}</view>
+    <view class="list-item-meta">{{item.typeText}}提交于 {{item.submitText}}</view>
+    <view wx:if="{{item.reason}}" class="reason">请假事由：{{item.reason}}</view>
+  </view>
+</view>

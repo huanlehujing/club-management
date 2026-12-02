@@ -1,0 +1,46 @@
+.item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.item-top .tag {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.action-grid {
+  display: flex;
+  margin-top: 18rpx;
+  border-top: 1rpx solid #f0f3f1;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 18rpx 0;
+  text-align: center;
+  color: #3f7355;
+  font-size: 26rpx;
+}
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  min-height: 76rpx;
+  align-items: center;
+  border-bottom: 1rpx solid #f0f3f1;
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.entry-arrow {
+  color: #9aaca0;
+  font-size: 24rpx;
+}
+
+.entry-hover,
+.button-hover {
+  opacity: 0.8;
+}

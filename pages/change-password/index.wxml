@@ -1,0 +1,22 @@
+<view class="ui-page">
+  <view class="card">
+    <view class="card-title">首次登录，请先修改密码</view>
+    <view class="muted notice-text">初始密码不能继续使用。修改完成后才能进入首页。</view>
+
+    <view class="field">
+      <label class="field-label">当前密码</label>
+      <input class="input" password placeholder="请输入当前密码" value="{{currentPassword}}" bindinput="onCurrentInput" />
+    </view>
+    <view class="field">
+      <label class="field-label">新密码（8 至 64 个字符）</label>
+      <input class="input" password placeholder="请输入新密码" value="{{newPassword}}" bindinput="onNewInput" />
+    </view>
+    <view class="field">
+      <label class="field-label">再次输入新密码</label>
+      <input class="input" password placeholder="再次输入新密码" value="{{confirmPassword}}" bindinput="onConfirmInput" />
+    </view>
+
+    <view wx:if="{{error}}" class="error-box">{{error}}</view>
+    <view class="btn-primary btn-block" bindtap="onSubmit" hover-class="button-hover">{{busy ? "正在保存…" : "保存新密码"}}</view>
+  </view>
+</view>

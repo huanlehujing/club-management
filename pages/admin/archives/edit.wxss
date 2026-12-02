@@ -1,0 +1,57 @@
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.photo-cell {
+  position: relative;
+  width: 210rpx;
+  height: 210rpx;
+  margin: 0 16rpx 16rpx 0;
+}
+
+.photo {
+  width: 210rpx;
+  height: 210rpx;
+  border-radius: 14rpx;
+  background: #eaf2ec;
+}
+
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8ba494;
+  font-size: 40rpx;
+}
+
+.photo-cell.is-unchecked {
+  opacity: 0.4;
+}
+
+.photo-mark {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #3f7355;
+  color: #fff;
+  text-align: center;
+  line-height: 44rpx;
+  font-size: 26rpx;
+}
+
+.remove-mark {
+  background: #a33b3b;
+}
+
+.new-grid {
+  margin-top: 24rpx;
+}
+
+.button-hover {
+  opacity: 0.82;
+}

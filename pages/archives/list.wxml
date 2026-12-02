@@ -1,0 +1,33 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">活动回顾</view>
+    <view class="ui-hero-sub">看看活动留下的照片和总结</view>
+  </view>
+
+  <view class="search-bar">
+    <view class="search-icon"></view>
+    <input class="search-input" placeholder="搜索活动回顾" placeholder-class="search-placeholder" value="{{searchValue}}" bindinput="onSearchInput" confirm-type="search" />
+    <view wx:if="{{searchValue}}" class="search-clear" bindtap="onSearchClear">×</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">正在加载回顾…</view>
+  <view wx:elif="{{error}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+  <view wx:elif="{{!items.length}}" class="empty-state">
+    <view class="empty-title">{{keyword ? '没有找到相关回顾' : '还没有活动回顾'}}</view>
+    <view>{{keyword ? '换个关键词试试，或清空搜索查看全部回顾。' : '活动结束后，主办社团会整理照片和总结。'}}</view>
+    <view wx:if="{{keyword}}" class="btn-secondary btn-small empty-btn" bindtap="onSearchClear">清空搜索</view>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="activityId" class="list-item archive-item" data-id="{{item.activityId}}" bindtap="onItemTap" hover-class="item-hover">
+    <view class="archive-top">
+      <image wx:if="{{item.coverPath}}" class="archive-cover" src="{{item.coverPath}}" mode="aspectFill" />
+      <view wx:else class="archive-cover archive-placeholder">照</view>
+      <view class="archive-info">
+        <view class="list-item-title">{{item.title}}</view>
+        <view class="list-item-meta">{{item.startTimeText}} · {{item.location}}</view>
+        <view class="list-item-meta">{{item.photoCount}} 张照片 · 更新于 {{item.updatedText}}</view>
+      </view>
+    </view>
+    <view class="archive-summary">{{item.summaryPreview}}</view>
+  </view>
+</view>

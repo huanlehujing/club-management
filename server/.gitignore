@@ -1,0 +1,8 @@
+node_modules/
+data/
+data-demo/
+uploads/
+backups/
+.env
+test/tmp/
+public/

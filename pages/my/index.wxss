@@ -1,0 +1,40 @@
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92rpx;
+  border-bottom: 1rpx solid #f0f3f1;
+  font-size: 28rpx;
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.entry-arrow {
+  color: #9aaca0;
+  font-size: 36rpx;
+}
+
+.entry-hover {
+  background: #f7faf8;
+}
+
+.env-value {
+  color: #3f7355;
+  font-weight: 600;
+}
+
+.custom-field {
+  margin-top: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.custom-note {
+  margin-top: 14rpx;
+  word-break: break-all;
+}
+
+.button-hover {
+  opacity: 0.82;
+}

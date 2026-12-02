@@ -1,0 +1,59 @@
+.hero-tags {
+  margin-top: 18rpx;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  margin: 0 12rpx 8rpx 0;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 22rpx;
+}
+
+.content-text {
+  white-space: pre-wrap;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.reminder-hint {
+  margin-bottom: 18rpx;
+}
+
+.archive-edit {
+  margin-top: 16rpx;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: rgba(15, 30, 20, 0.45);
+}
+
+.modal-card {
+  width: 100%;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: #fff;
+}
+
+.modal-actions {
+  margin-top: 24rpx;
+}
+
+.leave-hint {
+  margin-top: 16rpx;
+}
+
+.button-hover {
+  opacity: 0.82;
+}

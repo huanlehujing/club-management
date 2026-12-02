@@ -1,0 +1,25 @@
+.summary-text {
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.updated-text {
+  margin-top: 20rpx;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.photo {
+  width: 210rpx;
+  height: 210rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 14rpx;
+  background: #eaf2ec;
+}
+
+.photo:nth-child(3n) {
+  margin-right: 0;
+}

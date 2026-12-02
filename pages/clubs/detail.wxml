@@ -1,0 +1,32 @@
+<view class="ui-page">
+  <view wx:if="{{loading}}" class="loading-tip">正在加载社团…</view>
+  <view wx:elif="{{error && !club}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+
+  <block wx:else>
+    <view class="ui-hero">
+      <view class="ui-hero-title">{{club.name}}</view>
+      <view class="ui-hero-sub">{{club.description || '这个社团还没有填写简介'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="kv-row">
+        <text class="kv-label">我的身份</text>
+        <text class="kv-value">{{roleText}}</text>
+      </view>
+      <view class="kv-row">
+        <text class="kv-label">社团状态</text>
+        <text class="kv-value">{{club.status === 'active' ? '正常招新' : '暂停招新'}}</text>
+      </view>
+      <view wx:if="{{!myRole && club.status === 'active'}}" class="btn-primary btn-block join-btn" bindtap="onJoinTap" hover-class="button-hover">
+        {{busy ? '正在提交…' : '申请加入社团'}}
+      </view>
+    </view>
+
+    <view class="section-title">这个社团的活动</view>
+    <view wx:if="{{!activities.length}}" class="empty-state">暂时没有这个社团的活动</view>
+    <view wx:for="{{activities}}" wx:key="id" class="list-item" data-id="{{item.id}}" bindtap="onActivityTap" hover-class="item-hover">
+      <view class="list-item-title">{{item.title}}</view>
+      <view class="list-item-meta">{{item.startTimeText}} · {{item.location}}</view>
+    </view>
+  </block>
+</view>

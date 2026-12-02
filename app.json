@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/change-password/index",
+    "pages/activities/index",
+    "pages/clubs/index",
+    "pages/clubs/detail",
+    "pages/archives/list",
+    "pages/archives/detail",
+    "pages/my/index",
+    "pages/my/clubs",
+    "pages/my/registrations",
+    "pages/profile/edit",
+    "pages/activity/detail",
+    "pages/checkin/code",
+    "pages/checkin/scan",
+    "pages/admin/index",
+    "pages/admin/activity/edit",
+    "pages/admin/registrations/review",
+    "pages/admin/checkin-staff",
+    "pages/admin/archives/edit",
+    "pages/admin/membership-requests"
+  ],
+  "window": {
+    "navigationBarTitleText": "社团管理",
+    "navigationBarBackgroundColor": "#f4f7f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f7f4",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#7b8a80",
+    "selectedColor": "#3f7355",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/activities/index", "text": "活动" },
+      { "pagePath": "pages/clubs/index", "text": "社团" },
+      { "pagePath": "pages/archives/list", "text": "回顾" },
+      { "pagePath": "pages/my/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

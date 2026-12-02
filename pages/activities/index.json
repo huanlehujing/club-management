@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "全校活动",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 80,
+  "usingComponents": {}
+}

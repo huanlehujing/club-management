@@ -1,0 +1,100 @@
+<view class="ui-page">
+  <view wx:if="{{error}}" class="error-box">{{error}}</view>
+  <view wx:if="{{notice}}" class="notice">{{notice}}</view>
+
+  <view class="card">
+    <view class="card-title">{{isNew ? '发布新活动' : '编辑活动'}}</view>
+    <view wx:if="{{!isNew && !contentEditable}}" class="notice">报名已截止，活动内容不能再修改；仍可审核、设置人员和上传回顾。</view>
+
+    <view class="field">
+      <label class="field-label">活动标题</label>
+      <input class="input" value="{{form.title}}" placeholder="请输入活动标题" data-field="title" bindinput="onInput" maxlength="60" disabled="{{!contentEditable}}" />
+    </view>
+
+    <view class="field">
+      <label class="field-label">活动介绍</label>
+      <textarea class="textarea" value="{{form.content}}" placeholder="介绍活动内容、安排和注意事项" data-field="content" bindinput="onInput" disabled="{{!contentEditable}}" />
+    </view>
+
+    <view class="field">
+      <label class="field-label">地点</label>
+      <input class="input" value="{{form.location}}" placeholder="活动地点" data-field="location" bindinput="onInput" maxlength="100" disabled="{{!contentEditable}}" />
+    </view>
+
+    <view class="field">
+      <label class="field-label">开始时间</label>
+      <view class="picker-group">
+        <picker mode="date" value="{{form.startDate}}" data-field="startDate" bindchange="onPickerChange" disabled="{{!contentEditable}}">
+          <view class="picker-view picker-half">{{form.startDate}}</view>
+        </picker>
+        <picker mode="time" value="{{form.startTime}}" data-field="startTime" bindchange="onPickerChange" disabled="{{!contentEditable}}">
+          <view class="picker-view picker-half">{{form.startTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <label class="field-label">结束时间</label>
+      <view class="picker-group">
+        <picker mode="date" value="{{form.endDate}}" data-field="endDate" bindchange="onPickerChange" disabled="{{!contentEditable}}">
+          <view class="picker-view picker-half">{{form.endDate}}</view>
+        </picker>
+        <picker mode="time" value="{{form.endTime}}" data-field="endTime" bindchange="onPickerChange" disabled="{{!contentEditable}}">
+          <view class="picker-view picker-half">{{form.endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <label class="field-label">报名截止时间</label>
+      <view class="picker-group">
+        <picker mode="date" value="{{form.deadlineDate}}" data-field="deadlineDate" bindchange="onPickerChange" disabled="{{!contentEditable}}">
+          <view class="picker-view picker-half">{{form.deadlineDate}}</view>
+        </picker>
+        <picker mode="time" value="{{form.deadlineTime}}" data-field="deadlineTime" bindchange="onPickerChange" disabled="{{!contentEditable}}">
+          <view class="picker-view picker-half">{{form.deadlineTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view wx:if="{{isNew}}" class="field">
+      <label class="field-label">人数上限（发布后不能修改）</label>
+      <input class="input" type="number" value="{{form.maxParticipants}}" placeholder="1 至 10000" data-field="maxParticipants" bindinput="onInput" />
+    </view>
+
+    <view class="switch-row">
+      <text>报名需要管理员审核</text>
+      <switch checked="{{form.needApproval}}" color="#3f7355" data-field="needApproval" bindchange="onSwitchChange" disabled="{{!isNew}}" />
+    </view>
+    <view class="switch-row">
+      <text>开启活动提醒</text>
+      <switch checked="{{form.needReminder}}" color="#3f7355" data-field="needReminder" bindchange="onSwitchChange" disabled="{{!contentEditable}}" />
+    </view>
+
+    <view class="field club-field">
+      <label class="field-label">主办社团（第一项负责管理这个活动）</label>
+      <view wx:for="{{clubOptions}}" wx:key="id" class="club-option" data-id="{{item.id}}" bindtap="onClubToggle" hover-class="button-hover">
+        <view class="checkbox {{item.checked ? 'is-checked' : ''}}">{{item.checked ? '✓' : ''}}</view>
+        <text>{{item.name}}</text>
+      </view>
+      <view wx:if="{{!clubOptions.length}}" class="muted">你还没有管理任何社团，请联系超级管理员任命。</view>
+    </view>
+
+    <view wx:if="{{contentEditable}}" class="btn-primary btn-block" bindtap="onSave" hover-class="button-hover">{{busy === 'save' ? '正在保存…' : '保存活动'}}</view>
+  </view>
+
+  <view wx:if="{{!isNew}}" class="card">
+    <view class="card-title">活动操作</view>
+    <view class="btn-row">
+      <view class="btn-secondary btn-small" data-url="/pages/admin/registrations/review?id={{activityId}}" bindtap="onNavigate" hover-class="button-hover">审核报名</view>
+      <view class="btn-secondary btn-small" data-url="/pages/admin/checkin-staff?id={{activityId}}" bindtap="onNavigate" hover-class="button-hover">设置人员</view>
+      <view class="btn-secondary btn-small" data-url="/pages/admin/archives/edit?activityId={{activityId}}" bindtap="onNavigate" hover-class="button-hover">上传回顾</view>
+    </view>
+    <view class="divider"></view>
+    <view class="btn-row">
+      <view wx:if="{{detail && detail.status === 'published'}}" class="btn-secondary btn-small" data-status="finished" bindtap="onChangeStatus" hover-class="button-hover">标记已结束</view>
+      <view wx:if="{{detail && detail.status === 'finished'}}" class="btn-secondary btn-small" data-status="archived" bindtap="onChangeStatus" hover-class="button-hover">标记回顾已整理</view>
+      <view wx:if="{{detail && detail.phase === 'published'}}" class="btn-danger btn-small" bindtap="onDelete" hover-class="button-hover">删除活动</view>
+    </view>
+  </view>
+</view>

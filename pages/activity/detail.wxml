@@ -1,0 +1,92 @@
+<view class="ui-page">
+  <view wx:if="{{loading}}" class="loading-tip">正在加载活动…</view>
+  <view wx:elif="{{error && !activity}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+
+  <block wx:else>
+    <view class="ui-hero">
+      <view class="ui-hero-title">{{activity.title}}</view>
+      <view class="ui-hero-sub">{{activity.startTimeText}} · {{activity.location}}</view>
+      <view class="hero-tags">
+        <text wx:for="{{activity.hostClubs}}" wx:key="id" class="hero-tag">{{item.name}}</text>
+        <text class="hero-tag">{{activity.badgeText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="error-box">{{error}}</view>
+    <view wx:if="{{notice}}" class="notice">{{notice}}</view>
+
+    <view class="card">
+      <view class="card-title">我要做的</view>
+      <view class="btn-row">
+        <view wx:if="{{!activity.my.signup && activity.openForSignup}}" class="btn-primary" bindtap="onSignupTap" hover-class="button-hover">
+          {{activity.needApproval ? '报名（需审核）' : '立即报名'}}
+        </view>
+        <view wx:if="{{activity.my.signup && activity.my.signup.status !== 'rejected'}}" class="btn-secondary" bindtap="onLeaveOpen" hover-class="button-hover">
+          {{activity.my.leave ? '查看请假' : '请假'}}
+        </view>
+        <view wx:if="{{activity.canShowCode}}" class="btn-secondary" bindtap="onCodeTap" hover-class="button-hover">
+          {{activity.my.checkedIn ? '已签到，查看码' : '出示签到码'}}
+        </view>
+        <view wx:if="{{activity.canScan}}" class="btn-secondary" bindtap="onScanTap" hover-class="button-hover">扫码签到</view>
+        <view wx:if="{{activity.permissions.canManage}}" class="btn-secondary" bindtap="onManageTap" hover-class="button-hover">管理活动</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">我的状态</view>
+      <view class="kv-row"><text class="kv-label">报名</text><text class="kv-value">{{activity.signupLabel}}</text></view>
+      <view class="kv-row"><text class="kv-label">请假</text><text class="kv-value">{{activity.leaveLabel}}</text></view>
+      <view class="kv-row"><text class="kv-label">签到</text><text class="kv-value">{{activity.my.checkedIn ? '已签到 ' + activity.signTimeText : '未签到'}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">活动信息</view>
+      <view class="kv-row"><text class="kv-label">开始</text><text class="kv-value">{{activity.startTimeText}}</text></view>
+      <view class="kv-row"><text class="kv-label">结束</text><text class="kv-value">{{activity.endTimeText}}</text></view>
+      <view class="kv-row"><text class="kv-label">地点</text><text class="kv-value">{{activity.location}}</text></view>
+      <view class="kv-row"><text class="kv-label">报名截止</text><text class="kv-value">{{activity.deadlineText}}</text></view>
+      <view class="kv-row"><text class="kv-label">报名人数</text><text class="kv-value">{{activity.capacityText}}</text></view>
+      <view class="kv-row"><text class="kv-label">审核方式</text><text class="kv-value">{{activity.needApproval ? '需要管理员审核' : '报名直接通过'}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">活动介绍</view>
+      <view class="content-text">{{activity.content}}</view>
+    </view>
+
+    <view wx:if="{{activity.needReminder}}" class="card">
+      <view class="card-title">活动提醒</view>
+      <view class="muted reminder-hint">同意后，活动开始前两小时会收到一次微信提醒。</view>
+      <view class="btn-row">
+        <view class="btn-secondary btn-small" bindtap="onSubscribeTap" hover-class="button-hover">
+          {{activity.my.subscribed ? '重新同意提醒' : '同意提醒'}}
+        </view>
+        <view wx:if="{{activity.my.subscribed}}" class="btn-secondary btn-small" bindtap="onUnsubscribeTap" hover-class="button-hover">不再提醒</view>
+      </view>
+    </view>
+
+    <view wx:if="{{activity.showArchive}}" class="card">
+      <view class="card-title">活动回顾</view>
+      <view class="muted reminder-hint">照片与总结由主办社团整理。</view>
+      <view class="btn-secondary btn-block" bindtap="onArchiveTap" hover-class="button-hover">查看活动回顾</view>
+      <view wx:if="{{activity.canUploadArchive && activity.status === 'finished'}}" class="btn-primary btn-block archive-edit" bindtap="onArchiveEditTap" hover-class="button-hover">上传回顾照片和总结</view>
+    </view>
+  </block>
+
+  <view wx:if="{{leaveOpen}}" class="modal-mask" bindtap="onLeaveClose">
+    <view class="modal-card" catchtap="onLeaveStop">
+      <view class="card-title">提交请假</view>
+      <block wx:if="{{activity.my.leave}}">
+        <view class="muted">你已提交请假（{{activity.leaveLabel}}），事由：{{activity.my.leave.reason}}</view>
+        <view class="muted leave-hint">同一活动只能提交一次请假。</view>
+      </block>
+      <block wx:else>
+        <textarea class="textarea" placeholder="请简单说明请假原因，最多 500 字" value="{{leaveReason}}" bindinput="onLeaveInput" maxlength="500" />
+        <view class="btn-row modal-actions">
+          <view class="btn-secondary" bindtap="onLeaveClose" hover-class="button-hover">取消</view>
+          <view class="btn-primary" bindtap="onLeaveSubmit" hover-class="button-hover">提交</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

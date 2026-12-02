@@ -1,0 +1,33 @@
+<view class="ui-page">
+  <view wx:if="{{loading}}" class="loading-tip">正在加载回顾…</view>
+  <view wx:elif="{{error && !archive}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+
+  <block wx:else>
+    <view class="ui-hero">
+      <view class="ui-hero-title">{{archive.title}}</view>
+      <view class="ui-hero-sub">{{archive.startTimeText}} · {{archive.location}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">活动总结</view>
+      <view class="summary-text">{{archive.summary}}</view>
+      <view class="muted updated-text">更新于 {{archive.updatedText}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">活动照片（{{archive.photos.length}}）</view>
+      <view wx:if="{{!archive.photos.length}}" class="muted">没有上传照片</view>
+      <view class="photo-grid">
+        <image
+          wx:for="{{photoPaths}}"
+          wx:key="*this"
+          class="photo"
+          src="{{item}}"
+          mode="aspectFill"
+          data-index="{{index}}"
+          bindtap="onPreview"
+        />
+      </view>
+    </view>
+  </block>
+</view>

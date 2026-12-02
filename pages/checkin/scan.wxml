@@ -1,0 +1,33 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">扫码签到</view>
+    <view class="ui-hero-sub">{{activityTitle || '正在加载活动…'}}</view>
+  </view>
+
+  <view wx:if="{{error}}" class="error-box">{{error}}</view>
+  <view wx:if="{{notice}}" class="notice">{{notice}}</view>
+
+  <view class="card">
+    <view class="card-title">扫描成员签到码</view>
+    <view class="muted scan-hint">只使用摄像头扫描。签到前请核对本人，二维码截图在有效期内也可能被使用。</view>
+    <view class="btn-primary btn-block" bindtap="onScanTap" hover-class="button-hover">{{busy ? '正在校验…' : '打开摄像头扫码'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">扫码失败？手动输入</view>
+    <textarea class="textarea manual-input" placeholder="把签到码内容粘贴到这里" value="{{manualCode}}" bindinput="onManualInput" />
+    <view class="btn-row">
+      <view class="btn-secondary" bindtap="onClearTap" hover-class="button-hover">清空</view>
+      <view class="btn-primary" bindtap="onManualSubmit" hover-class="button-hover">{{busy ? '正在校验…' : '确认签到'}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">本次已签到</view>
+    <view wx:if="{{!recent.length}}" class="muted">还没有签到记录</view>
+    <view wx:for="{{recent}}" wx:key="timeText" class="kv-row">
+      <text class="kv-value recent-name">{{item.name}}（{{item.studentId}}）</text>
+      <text class="muted">{{item.timeText}}</text>
+    </view>
+  </view>
+</view>

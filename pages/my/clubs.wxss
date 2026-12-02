@@ -1,0 +1,33 @@
+.tabs {
+  display: flex;
+  margin-bottom: 24rpx;
+  border-radius: 20rpx;
+  background: #e9efea;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 28rpx;
+  color: #6b7e71;
+}
+
+.tab.is-active {
+  color: #3f7355;
+  background: #fff;
+  font-weight: 600;
+}
+
+.role-tag {
+  margin-top: 14rpx;
+}
+
+.empty-btn {
+  margin-top: 24rpx;
+}
+
+.item-hover {
+  background: #f7faf8;
+}

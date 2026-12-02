@@ -1,0 +1,7 @@
+.notice-text {
+  margin-bottom: 28rpx;
+}
+
+.button-hover {
+  opacity: 0.82;
+}

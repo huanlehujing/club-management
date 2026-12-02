@@ -1,0 +1,45 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">报名与请假审核</view>
+    <view class="ui-hero-sub">{{title || '正在加载活动…'}}</view>
+  </view>
+
+  <scroll-view class="filter-scroll" scroll-x>
+    <view class="filter-row">
+      <view wx:for="{{filters}}" wx:key="key" class="filter-chip {{filter === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onFilterTap" hover-class="button-hover">{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{error}}" class="error-box">{{error}}</view>
+
+  <view class="card">
+    <view class="card-title">批量处理</view>
+    <view class="btn-row">
+      <view class="btn-secondary btn-small" bindtap="onSelectAll" hover-class="button-hover">全选／取消</view>
+      <view class="btn-primary btn-small" data-decision="approve" bindtap="onBatch" hover-class="button-hover">批量通过</view>
+      <view class="btn-danger btn-small" data-decision="reject" bindtap="onBatch" hover-class="button-hover">批量拒绝</view>
+    </view>
+    <view class="divider"></view>
+    <view class="btn-secondary btn-small btn-block" bindtap="onExport" hover-class="button-hover">{{busy === 'export' ? '正在导出…' : '导出报名签到名单'}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">正在加载名单…</view>
+  <view wx:elif="{{!items.length}}" class="empty-state">这个分类下没有记录</view>
+
+  <view wx:for="{{items}}" wx:key="id" class="list-item review-item">
+    <view class="item-top">
+      <view class="checkbox {{item.selected ? 'is-checked' : ''}}" data-id="{{item.id}}" bindtap="onToggle">{{item.selected ? '✓' : ''}}</view>
+      <view class="review-main">
+        <view class="list-item-title">{{item.name}} <text class="muted">（{{item.studentId}}）</text></view>
+        <view class="list-item-meta">{{item.className}} · {{item.typeText}} · {{item.submitText}}</view>
+        <view wx:if="{{item.reason}}" class="reason">请假事由：{{item.reason}}</view>
+        <view wx:if="{{item.signTimeText}}" class="list-item-meta">签到：{{item.signTimeText}}</view>
+      </view>
+      <text class="tag {{item.status === 'approved' ? '' : item.status === 'pending' ? 'tag-warn' : 'tag-danger'}}">{{item.statusText}}</text>
+    </view>
+    <view wx:if="{{item.status === 'pending' || item.status === 'approved' || item.status === 'waitlisted'}}" class="btn-row review-actions">
+      <view class="btn-secondary btn-small" data-id="{{item.id}}" data-decision="approve" bindtap="onOne" hover-class="button-hover">通过</view>
+      <view class="btn-danger btn-small" data-id="{{item.id}}" data-decision="reject" bindtap="onOne" hover-class="button-hover">拒绝</view>
+    </view>
+  </view>
+</view>

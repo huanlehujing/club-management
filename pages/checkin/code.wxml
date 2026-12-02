@@ -1,0 +1,19 @@
+<view class="ui-page code-page">
+  <view wx:if="{{error}}" class="error-box" bindtap="onRefreshTap">{{error}}，点击重试</view>
+
+  <view class="card code-card">
+    <view class="card-title">{{activityTitle || '我的签到码'}}</view>
+    <view wx:if="{{loading}}" class="loading-tip">正在生成签到码…</view>
+    <block wx:else>
+      <view class="qr-wrap">
+        <image class="qr-image" src="{{qrPath}}" mode="widthFix" />
+      </view>
+      <view class="countdown {{remaining <= 10 ? 'is-urgent' : ''}}">
+        {{remaining}} 秒后自动更新
+      </view>
+      <view wx:if="{{checkedIn}}" class="notice checked-notice">你已经签到，无需重复操作。</view>
+      <view class="muted code-hint">把二维码交给签到员扫描。截图可能在有效期内被他人使用，请不要外传。</view>
+      <view class="btn-secondary btn-block" bindtap="onRefreshTap" hover-class="button-hover">立即刷新</view>
+    </block>
+  </view>
+</view>

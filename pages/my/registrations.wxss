@@ -1,0 +1,23 @@
+.item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.item-top .tag {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.reason {
+  margin-top: 12rpx;
+  padding: 16rpx;
+  border-radius: 14rpx;
+  background: #f6f9f7;
+  font-size: 24rpx;
+  color: #5d6f63;
+}
+
+.item-hover {
+  background: #f7faf8;
+}

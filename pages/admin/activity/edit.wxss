@@ -1,0 +1,52 @@
+.picker-group {
+  display: flex;
+}
+
+.picker-half {
+  flex: 1;
+  min-height: 80rpx;
+  margin-right: 12rpx;
+}
+
+.picker-half:last-child {
+  margin-right: 0;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 0 20rpx;
+  font-size: 28rpx;
+}
+
+.club-field {
+  margin-top: 8rpx;
+}
+
+.club-option {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0f3f1;
+}
+
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 18rpx;
+  border: 2rpx solid #b9c8be;
+  border-radius: 10rpx;
+  color: #fff;
+  text-align: center;
+  line-height: 36rpx;
+}
+
+.checkbox.is-checked {
+  border-color: #3f7355;
+  background: #3f7355;
+}
+
+.button-hover {
+  opacity: 0.8;
+}

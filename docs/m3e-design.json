@@ -1,0 +1,4495 @@
+{
+  "title": "大学社团管理小程序",
+  "brief": "覆盖登录、活动报名、候补请假、动态签到、社团管理、账号管理和活动回顾的完整前端界面。",
+  "frame": "phone",
+  "platform": "android",
+  "paletteKey": "green",
+  "theme": {
+    "dark": false,
+    "bothModes": false,
+    "contrast": "standard",
+    "shape": "rounded",
+    "font": "system",
+    "emphasized": true,
+    "motion": "expressive"
+  },
+  "frames": [
+    {
+      "id": "login",
+      "name": "登录",
+      "x": 0,
+      "y": 0,
+      "place": "center",
+      "note": "居中登录表单；首次登录进入修改密码，已有账号进入活动首页。"
+    },
+    {
+      "id": "changePassword",
+      "name": "修改密码",
+      "x": 492,
+      "y": 0,
+      "place": "center",
+      "note": "首次登录或重置密码后强制修改，完成后才能使用其他页面。"
+    },
+    {
+      "id": "forgotPassword",
+      "name": "忘记密码",
+      "x": 984,
+      "y": 0,
+      "note": "联系超级管理员重置密码。"
+    },
+    {
+      "id": "activities",
+      "name": "活动首页",
+      "x": 1476,
+      "y": 0,
+      "length": 1180,
+      "note": "展示全校活动，支持按社团筛选和跨社报名。"
+    },
+    {
+      "id": "activityDetail",
+      "name": "活动详情",
+      "x": 1968,
+      "y": 0,
+      "length": 1240,
+      "note": "活动信息、报名、提醒、请假、签到和回顾入口。"
+    },
+    {
+      "id": "activityUnavailable",
+      "name": "报名不可用",
+      "x": 2460,
+      "y": 0,
+      "note": "报名截止、名额已满和报名未通过状态。"
+    },
+    {
+      "id": "subscribe",
+      "name": "订阅提醒",
+      "x": 2952,
+      "y": 0,
+      "note": "选择是否接收活动开始前两小时提醒。"
+    },
+    {
+      "id": "notifications",
+      "name": "订阅消息预览",
+      "x": 0,
+      "y": 972,
+      "note": "活动提醒和取消通知的微信消息样式。"
+    },
+    {
+      "id": "registrations",
+      "name": "我的报名与请假",
+      "x": 492,
+      "y": 972,
+      "length": 1180,
+      "note": "报名和请假的所有处理状态。"
+    },
+    {
+      "id": "leaveForm",
+      "name": "提交请假",
+      "x": 984,
+      "y": 972,
+      "note": "填写请假事由并提交审核。"
+    },
+    {
+      "id": "checkinCode",
+      "name": "我的签到码",
+      "x": 1476,
+      "y": 972,
+      "note": "云函数生成的动态签到码，自动刷新。"
+    },
+    {
+      "id": "checkinResult",
+      "name": "成员签到结果",
+      "x": 1968,
+      "y": 972,
+      "note": "签到成功、重复签到和不能签到状态。"
+    },
+    {
+      "id": "profile",
+      "name": "我的",
+      "x": 2460,
+      "y": 972,
+      "length": 1100,
+      "note": "个人资料、社团、报名、回顾和管理入口。"
+    },
+    {
+      "id": "profileEdit",
+      "name": "编辑个人资料",
+      "x": 2952,
+      "y": 972,
+      "note": "编辑姓名、学号和班级。"
+    },
+    {
+      "id": "clubs",
+      "name": "社团目录",
+      "x": 0,
+      "y": 1944,
+      "length": 1180,
+      "note": "浏览和申请多个社团。"
+    },
+    {
+      "id": "clubDetail",
+      "name": "社团详情",
+      "x": 492,
+      "y": 1944,
+      "length": 1180,
+      "note": "社团简介、活动和加入申请。"
+    },
+    {
+      "id": "myClubs",
+      "name": "我的社团",
+      "x": 984,
+      "y": 1944,
+      "length": 1180,
+      "note": "已加入社团和申请处理结果。"
+    },
+    {
+      "id": "archives",
+      "name": "活动回顾",
+      "x": 1476,
+      "y": 1944,
+      "length": 1180,
+      "note": "按活动展示照片数量、总结摘要和创建时间。"
+    },
+    {
+      "id": "archiveDetail",
+      "name": "活动回顾详情",
+      "x": 1968,
+      "y": 1944,
+      "length": 1400,
+      "note": "展示全部活动照片和总结，照片可以预览和放大。"
+    },
+    {
+      "id": "photoViewer",
+      "name": "照片预览",
+      "x": 2460,
+      "y": 1944,
+      "note": "全屏查看活动照片。"
+    },
+    {
+      "id": "adminDashboard",
+      "name": "社团管理首页",
+      "x": 2952,
+      "y": 1944,
+      "length": 1180,
+      "note": "管理员处理申请、活动、名单、签到员、导出和归档。"
+    },
+    {
+      "id": "membershipReview",
+      "name": "入社申请处理",
+      "x": 0,
+      "y": 2916,
+      "length": 1180,
+      "note": "查看申请人资料并同意或拒绝。"
+    },
+    {
+      "id": "members",
+      "name": "成员与身份",
+      "x": 492,
+      "y": 2916,
+      "length": 1180,
+      "note": "查看成员，超级管理员任命或撤销管理员。"
+    },
+    {
+      "id": "clubsManage",
+      "name": "全部社团管理",
+      "x": 984,
+      "y": 2916,
+      "length": 1180,
+      "note": "超级管理员查看和管理全部社团。"
+    },
+    {
+      "id": "activityCreate",
+      "name": "创建或编辑活动",
+      "x": 1476,
+      "y": 2916,
+      "length": 1600,
+      "note": "活动内容、时间、地点、人数、审核、提醒和共同主办社团。"
+    },
+    {
+      "id": "activityManage",
+      "name": "活动管理",
+      "x": 1968,
+      "y": 2916,
+      "length": 1240,
+      "note": "报名、请假、签到员、导出、删除、结束和归档。"
+    },
+    {
+      "id": "registrationReview",
+      "name": "报名审核",
+      "x": 2460,
+      "y": 2916,
+      "length": 1240,
+      "note": "通过、拒绝或放入排队，按顺序分配正式名额。"
+    },
+    {
+      "id": "leaveReview",
+      "name": "请假审核",
+      "x": 2952,
+      "y": 2916,
+      "length": 1180,
+      "note": "查看请假事由并同意或拒绝。"
+    },
+    {
+      "id": "checkinStaff",
+      "name": "指定签到员",
+      "x": 0,
+      "y": 3888,
+      "length": 1180,
+      "note": "从报名成功成员中选择签到员。"
+    },
+    {
+      "id": "exportList",
+      "name": "导出报名与签到名单",
+      "x": 492,
+      "y": 3888,
+      "length": 1180,
+      "note": "导出报名、请假和签到结果。"
+    },
+    {
+      "id": "deleteActivity",
+      "name": "删除活动",
+      "x": 984,
+      "y": 3888,
+      "note": "先发送取消通知，全部成功后删除活动和关联记录。"
+    },
+    {
+      "id": "deleteFailed",
+      "name": "取消通知发送失败",
+      "x": 1476,
+      "y": 3888,
+      "note": "活动保留，允许重试剩余通知。"
+    },
+    {
+      "id": "archiveManagers",
+      "name": "指定回顾负责人",
+      "x": 1968,
+      "y": 3888,
+      "length": 1180,
+      "note": "从共同主办社团成员中选择回顾负责人。"
+    },
+    {
+      "id": "archiveEdit",
+      "name": "上传活动回顾",
+      "x": 2460,
+      "y": 3888,
+      "length": 1400,
+      "note": "选择照片并填写活动总结。"
+    },
+    {
+      "id": "importStudents",
+      "name": "导入大一新生名单",
+      "x": 2952,
+      "y": 3888,
+      "length": 1320,
+      "note": "导入 Excel 并生成学号账号。"
+    },
+    {
+      "id": "resetPassword",
+      "name": "重置学生密码",
+      "x": 0,
+      "y": 4860,
+      "note": "按学号重置密码并设置强制修改标记。"
+    },
+    {
+      "id": "scan",
+      "name": "签到员扫码",
+      "x": 492,
+      "y": 4860,
+      "note": "使用手机相机扫描成员动态签到码。"
+    },
+    {
+      "id": "scanSuccess",
+      "name": "扫码签到成功",
+      "x": 984,
+      "y": 4860,
+      "note": "显示签到成功并同步成员记录。"
+    },
+    {
+      "id": "scanFailure",
+      "name": "扫码不能签到",
+      "x": 1476,
+      "y": 4860,
+      "length": 1180,
+      "note": "显示过期、未报名、请假、重复签到等原因。"
+    },
+    {
+      "id": "clubCreate",
+      "name": "新建社团",
+      "x": 1968,
+      "y": 4860,
+      "note": "填写社团名称、简介和状态。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "login-g1",
+      "x": 0,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "login-bar",
+          "kind": "topAppBar",
+          "label": "社团管理",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "login-g2",
+      "x": 16,
+      "y": 240,
+      "axis": "y",
+      "items": [
+        {
+          "id": "login-title",
+          "kind": "text",
+          "label": "欢迎使用社团管理",
+          "icon": null,
+          "variant": "filled",
+          "size": 32,
+          "bold": true
+        },
+        {
+          "id": "login-tip",
+          "kind": "text",
+          "label": "使用学号和密码登录",
+          "icon": null,
+          "variant": "filled",
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "login-g3",
+      "x": 16,
+      "y": 340,
+      "axis": "y",
+      "items": [
+        {
+          "id": "login-id",
+          "kind": "textField",
+          "label": "请输入学号",
+          "icon": "badge",
+          "variant": "outlined"
+        },
+        {
+          "id": "login-password",
+          "kind": "textField",
+          "label": "请输入密码",
+          "icon": "lock",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "login-g4",
+      "x": 16,
+      "y": 500,
+      "axis": "y",
+      "items": [
+        {
+          "id": "login-submit",
+          "kind": "button",
+          "label": "登录",
+          "icon": "login",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "activities",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "login-forgot",
+          "kind": "button",
+          "label": "忘记密码",
+          "icon": "help",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "forgotPassword",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "login-g5",
+      "x": 34,
+      "y": 650,
+      "axis": "x",
+      "items": [
+        {
+          "id": "login-error",
+          "kind": "snackbar",
+          "label": "账号或密码错误",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "changePassword-g1",
+      "x": 492,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "changePassword-bar",
+          "kind": "topAppBar",
+          "label": "修改密码",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "back",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "changePassword-g2",
+      "x": 508,
+      "y": 170,
+      "axis": "y",
+      "items": [
+        {
+          "id": "changePassword-info",
+          "kind": "card",
+          "label": "为了账号安全，请设置新密码",
+          "supporting": "新密码长度 8 至 64 个字符，不能使用初始密码。",
+          "icon": "lock_reset",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 160,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "changePassword-g3",
+      "x": 508,
+      "y": 370,
+      "axis": "y",
+      "items": [
+        {
+          "id": "changePassword-current",
+          "kind": "textField",
+          "label": "当前密码",
+          "icon": "lock",
+          "variant": "outlined"
+        },
+        {
+          "id": "changePassword-new",
+          "kind": "textField",
+          "label": "新密码",
+          "supporting": "8 至 64 个字符",
+          "icon": "key",
+          "variant": "outlined"
+        },
+        {
+          "id": "changePassword-confirm",
+          "kind": "textField",
+          "label": "确认新密码",
+          "icon": "key",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "changePassword-g4",
+      "x": 508,
+      "y": 630,
+      "axis": "y",
+      "items": [
+        {
+          "id": "changePassword-save",
+          "kind": "button",
+          "label": "保存新密码",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "activities",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "forgotPassword-g1",
+      "x": 984,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "forgotPassword-bar",
+          "kind": "topAppBar",
+          "label": "忘记密码",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "back",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "forgotPassword-g2",
+      "x": 1000,
+      "y": 140,
+      "axis": "y",
+      "items": [
+        {
+          "id": "forgotPassword-card",
+          "kind": "card",
+          "label": "请联系超级管理员",
+          "supporting": "管理员核对学号后会将密码重置为 123456。下次登录需要重新设置密码。",
+          "icon": "admin_panel_settings",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 220,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "forgotPassword-g3",
+      "x": 1000,
+      "y": 410,
+      "axis": "y",
+      "items": [
+        {
+          "id": "forgotPassword-step1",
+          "kind": "listItem",
+          "label": "向管理员提供学号",
+          "supporting": "用于确认需要重置的账号",
+          "icon": "badge",
+          "variant": "filled"
+        },
+        {
+          "id": "forgotPassword-step2",
+          "kind": "listItem",
+          "label": "等待管理员完成重置",
+          "supporting": "重置后再次打开小程序",
+          "icon": "schedule",
+          "variant": "filled"
+        },
+        {
+          "id": "forgotPassword-step3",
+          "kind": "listItem",
+          "label": "重新设置密码",
+          "supporting": "完成后恢复使用",
+          "icon": "lock_reset",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "forgotPassword-g4",
+      "x": 1000,
+      "y": 680,
+      "axis": "y",
+      "items": [
+        {
+          "id": "forgotPassword-back",
+          "kind": "button",
+          "label": "返回登录",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "login",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activities-g1",
+      "x": 1476,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "activities-bar",
+          "kind": "topAppBar",
+          "label": "活动预览",
+          "icon": null,
+          "icon2": "search",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "activities-g2",
+      "x": 1492,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "activities-chip-all",
+          "kind": "chip",
+          "label": "全部社团",
+          "icon": null,
+          "variant": "filled",
+          "checked": true
+        },
+        {
+          "id": "activities-chip-photo",
+          "kind": "chip",
+          "label": "摄影社",
+          "icon": "photo_camera",
+          "variant": "outlined",
+          "checked": false
+        },
+        {
+          "id": "activities-chip-volunteer",
+          "kind": "chip",
+          "label": "青年志愿社",
+          "icon": "volunteer_activism",
+          "variant": "outlined",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "activities-g3",
+      "x": 1492,
+      "y": 170,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activities-card1",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "12 月 3 日 16:00 · 图书馆东门\n摄影社 × 青年志愿社 · 18 / 30 人\n报名截止 12 月 2 日 18:00",
+          "icon": "photo_camera",
+          "variant": "elevated",
+          "size": 380,
+          "size2": 230,
+          "noImage": true,
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activities-card2",
+          "kind": "card",
+          "label": "旧物交换环保市集",
+          "supporting": "12 月 5 日 10:00 · 学生活动中心\n环保社 · 30 / 30 人\n名额已满",
+          "icon": "recycling",
+          "variant": "filled",
+          "size": 380,
+          "size2": 200,
+          "noImage": true,
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activities-card3",
+          "kind": "card",
+          "label": "校园歌手大赛",
+          "supporting": "12 月 8 日 19:00 · 大学生活动中心\n音乐社 × 摄影社 · 报名需审核",
+          "icon": "music_note",
+          "variant": "filled",
+          "size": 380,
+          "size2": 200,
+          "noImage": true,
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activities-g4",
+      "x": 1476,
+      "y": 788,
+      "axis": "x",
+      "items": [
+        {
+          "id": "activities-nav",
+          "kind": "bottomNav",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "tabs": [
+            {
+              "icon": "event",
+              "label": "活动"
+            },
+            {
+              "icon": "groups",
+              "label": "社团"
+            },
+            {
+              "icon": "person",
+              "label": "我的"
+            }
+          ],
+          "selected": 0,
+          "actions": {
+            "tab:0": {
+              "to": "activities",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "clubs",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "profile",
+              "transition": "fade"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityDetail-g1",
+      "x": 1968,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "activityDetail-bar",
+          "kind": "topAppBar",
+          "label": "活动详情",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activities",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityDetail-g2",
+      "x": 1984,
+      "y": 104,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityDetail-hero",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "摄影社 × 青年志愿社\n一起用镜头记录校园的秋天。",
+          "icon": "photo_camera",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 180,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "activityDetail-g3",
+      "x": 1984,
+      "y": 304,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityDetail-time",
+          "kind": "listItem",
+          "label": "12 月 3 日 16:00—18:00",
+          "supporting": "活动时间",
+          "icon": "schedule",
+          "variant": "filled"
+        },
+        {
+          "id": "activityDetail-location",
+          "kind": "listItem",
+          "label": "图书馆东门",
+          "supporting": "活动地点",
+          "icon": "location_on",
+          "variant": "filled"
+        },
+        {
+          "id": "activityDetail-capacity",
+          "kind": "listItem",
+          "label": "18 / 30 人已报名",
+          "supporting": "报名截止 12 月 2 日 18:00",
+          "icon": "group",
+          "variant": "filled"
+        },
+        {
+          "id": "activityDetail-approval",
+          "kind": "listItem",
+          "label": "报名需要管理员处理",
+          "supporting": "提交后等待审核",
+          "icon": "fact_check",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "activityDetail-g4",
+      "x": 1984,
+      "y": 620,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityDetail-signup",
+          "kind": "button",
+          "label": "立即报名",
+          "icon": "how_to_reg",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "registrations",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityDetail-subscribe",
+          "kind": "button",
+          "label": "同意活动提醒",
+          "icon": "notifications_active",
+          "variant": "tonal",
+          "size": 182,
+          "action": {
+            "to": "subscribe",
+            "transition": "slideUp"
+          }
+        },
+        {
+          "id": "activityDetail-leave",
+          "kind": "button",
+          "label": "申请请假",
+          "icon": "event_busy",
+          "variant": "outlined",
+          "size": 182,
+          "action": {
+            "to": "leaveForm",
+            "transition": "slideUp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityDetail-g5",
+      "x": 1984,
+      "y": 780,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityDetail-checkin",
+          "kind": "button",
+          "label": "查看我的签到码",
+          "icon": "qr_code_2",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "checkinCode",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityDetail-archive",
+          "kind": "button",
+          "label": "查看活动回顾",
+          "icon": "photo_library",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "archiveDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityUnavailable-g1",
+      "x": 2460,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "activityUnavailable-bar",
+          "kind": "topAppBar",
+          "label": "报名状态",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityDetail",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityUnavailable-g2",
+      "x": 2476,
+      "y": 160,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityUnavailable-closed",
+          "kind": "card",
+          "label": "报名已经停止",
+          "supporting": "报名截止时间已过，可以继续查看活动内容。",
+          "icon": "event_busy",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        },
+        {
+          "id": "activityUnavailable-full",
+          "kind": "card",
+          "label": "正式名额已满",
+          "supporting": "新的报名不会进入排队名单，可以关注其他活动。",
+          "icon": "group_off",
+          "variant": "filled",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        },
+        {
+          "id": "activityUnavailable-rejected",
+          "kind": "card",
+          "label": "报名未通过",
+          "supporting": "管理员未通过本次报名，可以在我的记录中查看结果。",
+          "icon": "cancel",
+          "variant": "outlined",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "activityUnavailable-g3",
+      "x": 2476,
+      "y": 760,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityUnavailable-back",
+          "kind": "button",
+          "label": "返回活动详情",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subscribe-g1",
+      "x": 2952,
+      "y": 0,
+      "axis": "x",
+      "items": [
+        {
+          "id": "subscribe-bar",
+          "kind": "topAppBar",
+          "label": "活动提醒",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityDetail",
+              "transition": "slideDown"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "subscribe-g2",
+      "x": 2968,
+      "y": 220,
+      "axis": "y",
+      "items": [
+        {
+          "id": "subscribe-card",
+          "kind": "card",
+          "label": "接收活动提醒？",
+          "supporting": "活动开始前两小时，微信会发送一次活动提醒。你可以随时重新选择。",
+          "icon": "notifications_active",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 220,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "subscribe-g3",
+      "x": 2968,
+      "y": 500,
+      "axis": "y",
+      "items": [
+        {
+          "id": "subscribe-yes",
+          "kind": "button",
+          "label": "同意提醒",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "activityDetail",
+            "transition": "slideDown"
+          }
+        },
+        {
+          "id": "subscribe-no",
+          "kind": "button",
+          "label": "暂不订阅",
+          "icon": "close",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "activityDetail",
+            "transition": "slideDown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "notifications-g1",
+      "x": 0,
+      "y": 972,
+      "axis": "x",
+      "items": [
+        {
+          "id": "notifications-bar",
+          "kind": "topAppBar",
+          "label": "订阅消息预览",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityDetail",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "notifications-g2",
+      "x": 16,
+      "y": 140,
+      "axis": "y",
+      "items": [
+        {
+          "id": "notifications-reminder",
+          "kind": "card",
+          "label": "活动开始前两小时提醒",
+          "supporting": "秋日校园摄影漫步\n时间：2026 年 12 月 3 日 16:00\n地点：图书馆东门",
+          "icon": "event_upcoming",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 230,
+          "noImage": true,
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "notifications-cancel",
+          "kind": "card",
+          "label": "活动已取消",
+          "supporting": "校园歌手大赛已取消，请勿参加。",
+          "icon": "event_busy",
+          "variant": "outlined",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "registrations-g1",
+      "x": 492,
+      "y": 972,
+      "axis": "x",
+      "items": [
+        {
+          "id": "registrations-bar",
+          "kind": "topAppBar",
+          "label": "我的记录",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "profile",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "registrations-g2",
+      "x": 508,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "registrations-tabs",
+          "kind": "tabs",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "tabs": [
+            {
+              "label": "报名"
+            },
+            {
+              "label": "请假"
+            }
+          ],
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "id": "registrations-g3",
+      "x": 508,
+      "y": 180,
+      "axis": "y",
+      "items": [
+        {
+          "id": "registrations-approved",
+          "kind": "listItem",
+          "label": "秋日校园摄影漫步",
+          "supporting": "报名成功 · 12 月 3 日 16:00",
+          "icon": "check_circle",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "registrations-pending",
+          "kind": "listItem",
+          "label": "校园歌手大赛",
+          "supporting": "等待管理员处理 · 已提交",
+          "icon": "hourglass_top",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "registrations-waitlisted",
+          "kind": "listItem",
+          "label": "公益义卖活动",
+          "supporting": "排队中 · 当前排队第 2 位",
+          "icon": "format_list_numbered",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "registrations-rejected",
+          "kind": "listItem",
+          "label": "篮球友谊赛",
+          "supporting": "报名未通过",
+          "icon": "cancel",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "registrations-leave-pending",
+          "kind": "listItem",
+          "label": "秋日校园摄影漫步",
+          "supporting": "请假待处理 · 事由：课程冲突",
+          "icon": "event_busy",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "registrations-leave-approved",
+          "kind": "listItem",
+          "label": "旧物交换环保市集",
+          "supporting": "请假已通过 · 名额保留，不能签到",
+          "icon": "check_circle",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registrations-g4",
+      "x": 508,
+      "y": 720,
+      "axis": "y",
+      "items": [
+        {
+          "id": "registrations-archive",
+          "kind": "button",
+          "label": "查看活动回顾",
+          "icon": "photo_library",
+          "variant": "tonal",
+          "size": 380,
+          "action": {
+            "to": "archives",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leaveForm-g1",
+      "x": 984,
+      "y": 972,
+      "axis": "x",
+      "items": [
+        {
+          "id": "leaveForm-bar",
+          "kind": "topAppBar",
+          "label": "申请请假",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityDetail",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "leaveForm-g2",
+      "x": 1000,
+      "y": 130,
+      "axis": "y",
+      "items": [
+        {
+          "id": "leaveForm-info",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "请假需要填写事由并等待管理员处理。审核通过后保留名额，同时失去签到资格。",
+          "icon": "event_busy",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 200,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "leaveForm-g3",
+      "x": 1000,
+      "y": 380,
+      "axis": "y",
+      "items": [
+        {
+          "id": "leaveForm-reason",
+          "kind": "textField",
+          "label": "请假事由",
+          "supporting": "请填写具体原因",
+          "icon": "edit_note",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "leaveForm-g4",
+      "x": 1000,
+      "y": 520,
+      "axis": "y",
+      "items": [
+        {
+          "id": "leaveForm-submit",
+          "kind": "button",
+          "label": "提交请假申请",
+          "icon": "send",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "registrations",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkinCode-g1",
+      "x": 1476,
+      "y": 972,
+      "axis": "x",
+      "items": [
+        {
+          "id": "checkinCode-bar",
+          "kind": "topAppBar",
+          "label": "我的签到码",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityDetail",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkinCode-g2",
+      "x": 1492,
+      "y": 120,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinCode-info",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "请将动态签到码交给签到员扫描。签到员扫描前会核对本人。",
+          "icon": "qr_code_2",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "checkinCode-g3",
+      "x": 1366,
+      "y": 320,
+      "axis": "x",
+      "items": [
+        {
+          "id": "checkinCode-qr",
+          "kind": "box",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "size": 232,
+          "size2": 232,
+          "fill": "surfaceContainerHighest",
+          "radiusTop": 32,
+          "radiusBottom": 32
+        }
+      ]
+    },
+    {
+      "id": "checkinCode-g4",
+      "x": 1492,
+      "y": 590,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinCode-expiry",
+          "kind": "text",
+          "label": "签到码将在 52 秒后自动刷新",
+          "icon": null,
+          "variant": "filled",
+          "size": 22
+        },
+        {
+          "id": "checkinCode-progress",
+          "kind": "linearProgress",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "id": "checkinCode-g5",
+      "x": 1492,
+      "y": 690,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinCode-result",
+          "kind": "button",
+          "label": "查看签到结果",
+          "icon": "fact_check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "checkinResult",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkinResult-g1",
+      "x": 1968,
+      "y": 972,
+      "axis": "x",
+      "items": [
+        {
+          "id": "checkinResult-bar",
+          "kind": "topAppBar",
+          "label": "签到结果",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityDetail",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkinResult-g2",
+      "x": 1984,
+      "y": 170,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinResult-success",
+          "kind": "card",
+          "label": "签到成功",
+          "supporting": "签到时间：2026 年 12 月 3 日 16:06\n秋日校园摄影漫步",
+          "icon": "check_circle",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 190,
+          "noImage": true
+        },
+        {
+          "id": "checkinResult-repeat",
+          "kind": "card",
+          "label": "已经签到",
+          "supporting": "本活动不能重复签到，可以查看已有签到时间。",
+          "icon": "info",
+          "variant": "filled",
+          "size": 380,
+          "size2": 150,
+          "noImage": true
+        },
+        {
+          "id": "checkinResult-leave",
+          "kind": "card",
+          "label": "不能签到",
+          "supporting": "请假已经通过，本次保留名额但失去签到资格。",
+          "icon": "event_busy",
+          "variant": "outlined",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "checkinResult-g3",
+      "x": 1984,
+      "y": 760,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinResult-back",
+          "kind": "button",
+          "label": "返回我的记录",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "registrations",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profile-g1",
+      "x": 2460,
+      "y": 972,
+      "axis": "x",
+      "items": [
+        {
+          "id": "profile-bar",
+          "kind": "topAppBar",
+          "label": "我的",
+          "icon": null,
+          "icon2": "settings",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "profile-g2",
+      "x": 2476,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "profile-card",
+          "kind": "card",
+          "label": "林晓同学",
+          "supporting": "学号：2026120301\n班级：计算机科学与技术 2 班",
+          "icon": "account_circle",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 180,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "profile-g3",
+      "x": 2476,
+      "y": 320,
+      "axis": "y",
+      "items": [
+        {
+          "id": "profile-edit",
+          "kind": "listItem",
+          "label": "编辑个人资料",
+          "supporting": "姓名、学号和班级",
+          "icon": "edit",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "profileEdit",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "profile-clubs",
+          "kind": "listItem",
+          "label": "我的社团",
+          "supporting": "查看已加入社团和申请结果",
+          "icon": "groups",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "myClubs",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "profile-registrations",
+          "kind": "listItem",
+          "label": "报名与请假记录",
+          "supporting": "查看报名、排队和请假结果",
+          "icon": "event_note",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "registrations",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "profile-archives",
+          "kind": "listItem",
+          "label": "活动回顾",
+          "supporting": "查看活动照片和总结",
+          "icon": "photo_library",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "archives",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "profile-admin",
+          "kind": "listItem",
+          "label": "社团管理",
+          "supporting": "管理员处理申请、活动和名单",
+          "icon": "admin_panel_settings",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "adminDashboard",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "profile-super",
+          "kind": "listItem",
+          "label": "超级管理员工具",
+          "supporting": "导入新生、重置密码、管理全部社团",
+          "icon": "shield_person",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "adminDashboard",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profile-g4",
+      "x": 2460,
+      "y": 1760,
+      "axis": "x",
+      "items": [
+        {
+          "id": "profile-nav",
+          "kind": "bottomNav",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "tabs": [
+            {
+              "icon": "event",
+              "label": "活动"
+            },
+            {
+              "icon": "groups",
+              "label": "社团"
+            },
+            {
+              "icon": "person",
+              "label": "我的"
+            }
+          ],
+          "selected": 2,
+          "actions": {
+            "tab:0": {
+              "to": "activities",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "clubs",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "profile",
+              "transition": "fade"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "profileEdit-g1",
+      "x": 2952,
+      "y": 972,
+      "axis": "x",
+      "items": [
+        {
+          "id": "profileEdit-bar",
+          "kind": "topAppBar",
+          "label": "编辑个人资料",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "profile",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "profileEdit-g2",
+      "x": 2968,
+      "y": 160,
+      "axis": "y",
+      "items": [
+        {
+          "id": "profileEdit-name",
+          "kind": "textField",
+          "label": "姓名",
+          "supporting": "不超过 24 个字符",
+          "icon": "person",
+          "variant": "outlined"
+        },
+        {
+          "id": "profileEdit-id",
+          "kind": "textField",
+          "label": "学号",
+          "supporting": "不超过 32 个字符，全校唯一",
+          "icon": "badge",
+          "variant": "outlined"
+        },
+        {
+          "id": "profileEdit-class",
+          "kind": "textField",
+          "label": "班级",
+          "supporting": "不超过 40 个字符",
+          "icon": "school",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "profileEdit-g3",
+      "x": 2968,
+      "y": 470,
+      "axis": "y",
+      "items": [
+        {
+          "id": "profileEdit-save",
+          "kind": "button",
+          "label": "保存资料",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "profile",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profileEdit-g4",
+      "x": 2986,
+      "y": 570,
+      "axis": "x",
+      "items": [
+        {
+          "id": "profileEdit-success",
+          "kind": "snackbar",
+          "label": "保存成功",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "clubs-g1",
+      "x": 0,
+      "y": 1944,
+      "axis": "x",
+      "items": [
+        {
+          "id": "clubs-bar",
+          "kind": "topAppBar",
+          "label": "社团目录",
+          "icon": null,
+          "icon2": "search",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "clubs-g2",
+      "x": 16,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "clubs-search",
+          "kind": "searchBar",
+          "label": "搜索社团",
+          "icon": "search",
+          "variant": "filled"
+        },
+        {
+          "id": "clubs-my",
+          "kind": "button",
+          "label": "我的社团",
+          "icon": "groups",
+          "variant": "tonal",
+          "size": 380,
+          "action": {
+            "to": "myClubs",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubs-g3",
+      "x": 16,
+      "y": 250,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubs-photo",
+          "kind": "listItem",
+          "label": "摄影社",
+          "supporting": "记录校园光影，组织外拍和摄影交流 · 招募中",
+          "icon": "photo_camera",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "clubs-volunteer",
+          "kind": "listItem",
+          "label": "青年志愿社",
+          "supporting": "参与校园公益和社区服务 · 招募中",
+          "icon": "volunteer_activism",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "clubs-music",
+          "kind": "listItem",
+          "label": "音乐社",
+          "supporting": "举办校园演出和音乐交流 · 招募中",
+          "icon": "music_note",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "clubs-environment",
+          "kind": "listItem",
+          "label": "环保社",
+          "supporting": "开展旧物交换和环保宣传 · 暂停招募",
+          "icon": "recycling",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubs-g4",
+      "x": 0,
+      "y": 2732,
+      "axis": "x",
+      "items": [
+        {
+          "id": "clubs-nav",
+          "kind": "bottomNav",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "tabs": [
+            {
+              "icon": "event",
+              "label": "活动"
+            },
+            {
+              "icon": "groups",
+              "label": "社团"
+            },
+            {
+              "icon": "person",
+              "label": "我的"
+            }
+          ],
+          "selected": 1,
+          "actions": {
+            "tab:0": {
+              "to": "activities",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "clubs",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "profile",
+              "transition": "fade"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubDetail-g1",
+      "x": 492,
+      "y": 1944,
+      "axis": "x",
+      "items": [
+        {
+          "id": "clubDetail-bar",
+          "kind": "topAppBar",
+          "label": "社团详情",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "clubs",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubDetail-g2",
+      "x": 508,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubDetail-hero",
+          "kind": "card",
+          "label": "摄影社",
+          "supporting": "用镜头发现校园之美。定期组织摄影漫步、作品分享和校外采风。",
+          "icon": "photo_camera",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 200,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "clubDetail-g3",
+      "x": 508,
+      "y": 340,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubDetail-status",
+          "kind": "listItem",
+          "label": "招募状态：招募中",
+          "supporting": "可以提交加入申请",
+          "icon": "campaign",
+          "variant": "filled"
+        },
+        {
+          "id": "clubDetail-activity",
+          "kind": "listItem",
+          "label": "秋日校园摄影漫步",
+          "supporting": "12 月 3 日 · 图书馆东门",
+          "icon": "event",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubDetail-g4",
+      "x": 508,
+      "y": 530,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubDetail-apply",
+          "kind": "button",
+          "label": "提交加入申请",
+          "icon": "person_add",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "myClubs",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "clubDetail-records",
+          "kind": "button",
+          "label": "查看我的申请",
+          "icon": "history",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "myClubs",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "myClubs-g1",
+      "x": 984,
+      "y": 1944,
+      "axis": "x",
+      "items": [
+        {
+          "id": "myClubs-bar",
+          "kind": "topAppBar",
+          "label": "我的社团",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "profile",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "myClubs-g2",
+      "x": 1000,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "myClubs-tabs",
+          "kind": "tabs",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "tabs": [
+            {
+              "label": "已加入"
+            },
+            {
+              "label": "申请记录"
+            }
+          ],
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "id": "myClubs-g3",
+      "x": 1000,
+      "y": 180,
+      "axis": "y",
+      "items": [
+        {
+          "id": "myClubs-photo",
+          "kind": "listItem",
+          "label": "摄影社",
+          "supporting": "成员 · 已加入",
+          "icon": "photo_camera",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "myClubs-volunteer",
+          "kind": "listItem",
+          "label": "青年志愿社",
+          "supporting": "管理员 · 已加入",
+          "icon": "volunteer_activism",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "adminDashboard",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "myClubs-pending",
+          "kind": "listItem",
+          "label": "音乐社",
+          "supporting": "申请正在处理",
+          "icon": "hourglass_top",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "myClubs-rejected",
+          "kind": "listItem",
+          "label": "环保社",
+          "supporting": "申请未通过 · 可以重新申请",
+          "icon": "cancel",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "myClubs-g4",
+      "x": 1000,
+      "y": 650,
+      "axis": "y",
+      "items": [
+        {
+          "id": "myClubs-directory",
+          "kind": "button",
+          "label": "浏览更多社团",
+          "icon": "groups",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "clubs",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archives-g1",
+      "x": 1476,
+      "y": 1944,
+      "axis": "x",
+      "items": [
+        {
+          "id": "archives-bar",
+          "kind": "topAppBar",
+          "label": "活动回顾",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "profile",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "archives-g2",
+      "x": 1492,
+      "y": 120,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archives-card1",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "8 张照片 · 用镜头记录秋天，也记录了新认识的朋友。",
+          "icon": "photo_library",
+          "variant": "elevated",
+          "size": 380,
+          "size2": 200,
+          "noImage": true,
+          "action": {
+            "to": "archiveDetail",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "archives-card2",
+          "kind": "card",
+          "label": "旧物交换环保市集",
+          "supporting": "12 张照片 · 让旧物继续被使用，让环保成为日常。",
+          "icon": "recycling",
+          "variant": "filled",
+          "size": 380,
+          "size2": 200,
+          "noImage": true,
+          "action": {
+            "to": "archiveDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveDetail-g1",
+      "x": 1968,
+      "y": 1944,
+      "axis": "x",
+      "items": [
+        {
+          "id": "archiveDetail-bar",
+          "kind": "topAppBar",
+          "label": "活动回顾",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "archives",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveDetail-g2",
+      "x": 1984,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveDetail-title",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "2026 年 12 月 3 日 · 摄影社 × 青年志愿社",
+          "icon": "photo_camera",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 150,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "archiveDetail-g3",
+      "x": 1984,
+      "y": 290,
+      "axis": "x",
+      "items": [
+        {
+          "id": "archiveDetail-photo1",
+          "kind": "image",
+          "label": "活动照片 1",
+          "icon": "photo_camera",
+          "variant": "filled",
+          "size": 182,
+          "action": {
+            "to": "photoViewer",
+            "transition": "expand"
+          }
+        },
+        {
+          "id": "archiveDetail-photo2",
+          "kind": "image",
+          "label": "活动照片 2",
+          "icon": "photo_camera",
+          "variant": "filled",
+          "size": 182,
+          "action": {
+            "to": "photoViewer",
+            "transition": "expand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveDetail-g4",
+      "x": 2002,
+      "y": 510,
+      "axis": "x",
+      "items": [
+        {
+          "id": "archiveDetail-photo3",
+          "kind": "image",
+          "label": "活动照片 3",
+          "icon": "photo_camera",
+          "variant": "filled",
+          "size": 182,
+          "action": {
+            "to": "photoViewer",
+            "transition": "expand"
+          }
+        },
+        {
+          "id": "archiveDetail-photo4",
+          "kind": "image",
+          "label": "活动照片 4",
+          "icon": "photo_camera",
+          "variant": "filled",
+          "size": 182,
+          "action": {
+            "to": "photoViewer",
+            "transition": "expand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveDetail-g5",
+      "x": 1984,
+      "y": 730,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveDetail-summary",
+          "kind": "card",
+          "label": "活动总结",
+          "supporting": "本次活动共有 30 位同学参加。大家沿着校园步道完成摄影练习，并在图书馆东门分享了作品。感谢每一位志愿者的协助。",
+          "icon": "description",
+          "variant": "filled",
+          "size": 380,
+          "size2": 240,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "photoViewer-g1",
+      "x": 2460,
+      "y": 1944,
+      "axis": "x",
+      "items": [
+        {
+          "id": "photoViewer-bar",
+          "kind": "topAppBar",
+          "label": "照片预览",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "archiveDetail",
+              "transition": "fade"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "photoViewer-g2",
+      "x": 2460,
+      "y": 120,
+      "axis": "x",
+      "items": [
+        {
+          "id": "photoViewer-image",
+          "kind": "image",
+          "label": "活动照片",
+          "icon": "photo_camera",
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "photoViewer-g3",
+      "x": 2460,
+      "y": 560,
+      "axis": "x",
+      "items": [
+        {
+          "id": "photoViewer-back",
+          "kind": "button",
+          "label": "返回活动回顾",
+          "icon": "arrow_back",
+          "variant": "tonal",
+          "size": 380,
+          "action": {
+            "to": "archiveDetail",
+            "transition": "fade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adminDashboard-g1",
+      "x": 2952,
+      "y": 1944,
+      "axis": "x",
+      "items": [
+        {
+          "id": "adminDashboard-bar",
+          "kind": "topAppBar",
+          "label": "社团管理",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "profile",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "adminDashboard-g2",
+      "x": 2968,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "adminDashboard-summary",
+          "kind": "card",
+          "label": "青年志愿社",
+          "supporting": "管理员 · 3 条待处理申请 · 2 场进行中的活动",
+          "icon": "admin_panel_settings",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 160,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "adminDashboard-g3",
+      "x": 2968,
+      "y": 300,
+      "axis": "y",
+      "items": [
+        {
+          "id": "adminDashboard-membership",
+          "kind": "listItem",
+          "label": "加入申请",
+          "supporting": "3 条待处理",
+          "icon": "person_add",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "membershipReview",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "adminDashboard-activities",
+          "kind": "listItem",
+          "label": "活动管理",
+          "supporting": "创建、审核、签到和归档",
+          "icon": "event",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "adminDashboard-members",
+          "kind": "listItem",
+          "label": "成员与身份",
+          "supporting": "查看成员和管理员任命",
+          "icon": "groups",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "members",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "adminDashboard-import",
+          "kind": "listItem",
+          "label": "导入大一新生",
+          "supporting": "超级管理员",
+          "icon": "upload_file",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "importStudents",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "adminDashboard-reset",
+          "kind": "listItem",
+          "label": "重置学生密码",
+          "supporting": "超级管理员",
+          "icon": "lock_reset",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "resetPassword",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "adminDashboard-clubs",
+          "kind": "listItem",
+          "label": "全部社团管理",
+          "supporting": "超级管理员",
+          "icon": "shield_person",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "clubsManage",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "membershipReview-g1",
+      "x": 0,
+      "y": 2916,
+      "axis": "x",
+      "items": [
+        {
+          "id": "membershipReview-bar",
+          "kind": "topAppBar",
+          "label": "加入申请",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "adminDashboard",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "membershipReview-g2",
+      "x": 16,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "membershipReview-person1",
+          "kind": "card",
+          "label": "陈晨 · 2026120318",
+          "supporting": "班级：计算机科学与技术 3 班\n申请加入青年志愿社",
+          "icon": "person",
+          "variant": "filled",
+          "size": 380,
+          "size2": 190,
+          "noImage": true
+        },
+        {
+          "id": "membershipReview-person2",
+          "kind": "card",
+          "label": "周宁 · 2026120322",
+          "supporting": "班级：软件工程 1 班\n申请加入青年志愿社",
+          "icon": "person",
+          "variant": "filled",
+          "size": 380,
+          "size2": 190,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "membershipReview-g3",
+      "x": 16,
+      "y": 530,
+      "axis": "x",
+      "items": [
+        {
+          "id": "membershipReview-approve",
+          "kind": "button",
+          "label": "同意",
+          "icon": "check",
+          "variant": "filled",
+          "size": 182,
+          "action": {
+            "to": "adminDashboard",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "membershipReview-reject",
+          "kind": "button",
+          "label": "拒绝",
+          "icon": "close",
+          "variant": "outlined",
+          "size": 182,
+          "action": {
+            "to": "adminDashboard",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "membershipReview-g4",
+      "x": 16,
+      "y": 640,
+      "axis": "y",
+      "items": [
+        {
+          "id": "membershipReview-note",
+          "kind": "text",
+          "label": "处理结果会立即同步到申请人的页面",
+          "icon": null,
+          "variant": "filled",
+          "size": 20
+        }
+      ]
+    },
+    {
+      "id": "members-g1",
+      "x": 492,
+      "y": 2916,
+      "axis": "x",
+      "items": [
+        {
+          "id": "members-bar",
+          "kind": "topAppBar",
+          "label": "成员与身份",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "adminDashboard",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "members-g2",
+      "x": 508,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "members-search",
+          "kind": "searchBar",
+          "label": "搜索姓名或学号",
+          "icon": "search",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "members-g3",
+      "x": 508,
+      "y": 200,
+      "axis": "y",
+      "items": [
+        {
+          "id": "members-person1",
+          "kind": "listItem",
+          "label": "林晓 · 2026120301",
+          "supporting": "计算机科学与技术 2 班 · 成员",
+          "icon": "person",
+          "icon2": "chevron_right",
+          "variant": "filled"
+        },
+        {
+          "id": "members-person2",
+          "kind": "listItem",
+          "label": "陈晨 · 2026120318",
+          "supporting": "计算机科学与技术 3 班 · 成员",
+          "icon": "person",
+          "icon2": "chevron_right",
+          "variant": "filled"
+        },
+        {
+          "id": "members-person3",
+          "kind": "listItem",
+          "label": "周宁 · 2026120322",
+          "supporting": "软件工程 1 班 · 成员",
+          "icon": "person",
+          "icon2": "chevron_right",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "members-g4",
+      "x": 508,
+      "y": 470,
+      "axis": "y",
+      "items": [
+        {
+          "id": "members-role",
+          "kind": "switch",
+          "label": "设为社团管理员",
+          "supporting": "仅超级管理员可以修改",
+          "icon": "admin_panel_settings",
+          "variant": "filled",
+          "checked": false,
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "members-g5",
+      "x": 508,
+      "y": 560,
+      "axis": "y",
+      "items": [
+        {
+          "id": "members-privacy",
+          "kind": "card",
+          "label": "成员信息仅用于社团管理",
+          "supporting": "普通成员不能查看完整成员名单。",
+          "icon": "shield",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 130,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "clubsManage-g1",
+      "x": 984,
+      "y": 2916,
+      "axis": "x",
+      "items": [
+        {
+          "id": "clubsManage-bar",
+          "kind": "topAppBar",
+          "label": "全部社团管理",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "adminDashboard",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubsManage-g2",
+      "x": 1000,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubsManage-photo",
+          "kind": "listItem",
+          "label": "摄影社",
+          "supporting": "招募中 · 42 位成员 · 2 位管理员",
+          "icon": "photo_camera",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "members",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "clubsManage-volunteer",
+          "kind": "listItem",
+          "label": "青年志愿社",
+          "supporting": "招募中 · 68 位成员 · 3 位管理员",
+          "icon": "volunteer_activism",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "members",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "clubsManage-music",
+          "kind": "listItem",
+          "label": "音乐社",
+          "supporting": "招募中 · 55 位成员 · 2 位管理员",
+          "icon": "music_note",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "members",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "clubsManage-environment",
+          "kind": "listItem",
+          "label": "环保社",
+          "supporting": "暂停招募 · 31 位成员 · 1 位管理员",
+          "icon": "recycling",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "members",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubsManage-g3",
+      "x": 1000,
+      "y": 530,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubsManage-create",
+          "kind": "button",
+          "label": "新建社团",
+          "icon": "add",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "clubCreate",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityCreate-g1",
+      "x": 1476,
+      "y": 2916,
+      "axis": "x",
+      "items": [
+        {
+          "id": "activityCreate-bar",
+          "kind": "topAppBar",
+          "label": "创建或编辑活动",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityCreate-g2",
+      "x": 1492,
+      "y": 104,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityCreate-title",
+          "kind": "textField",
+          "label": "活动标题",
+          "icon": "title",
+          "variant": "outlined"
+        },
+        {
+          "id": "activityCreate-content",
+          "kind": "textField",
+          "label": "活动内容",
+          "supporting": "介绍活动安排和参与方式",
+          "icon": "description",
+          "variant": "outlined"
+        },
+        {
+          "id": "activityCreate-start",
+          "kind": "textField",
+          "label": "开始时间",
+          "icon": "schedule",
+          "variant": "outlined"
+        },
+        {
+          "id": "activityCreate-end",
+          "kind": "textField",
+          "label": "结束时间",
+          "icon": "schedule",
+          "variant": "outlined"
+        },
+        {
+          "id": "activityCreate-location",
+          "kind": "textField",
+          "label": "活动地点",
+          "icon": "location_on",
+          "variant": "outlined"
+        },
+        {
+          "id": "activityCreate-deadline",
+          "kind": "textField",
+          "label": "报名截止时间",
+          "supporting": "不能晚于活动开始时间",
+          "icon": "event_busy",
+          "variant": "outlined"
+        },
+        {
+          "id": "activityCreate-capacity",
+          "kind": "textField",
+          "label": "人数上限",
+          "supporting": "1 至 10000 人，发布后锁定",
+          "icon": "group",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "activityCreate-g3",
+      "x": 1492,
+      "y": 680,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityCreate-hosts",
+          "kind": "select",
+          "label": "共同主办社团",
+          "supporting": "第一主办社团负责管理",
+          "icon": "groups",
+          "variant": "outlined",
+          "tabs": [
+            {
+              "label": "青年志愿社"
+            },
+            {
+              "label": "摄影社"
+            },
+            {
+              "label": "环保社"
+            }
+          ],
+          "selected": 0
+        },
+        {
+          "id": "activityCreate-approval",
+          "kind": "switch",
+          "label": "报名需要管理员处理",
+          "icon": "fact_check",
+          "variant": "filled",
+          "checked": true,
+          "size": 380
+        },
+        {
+          "id": "activityCreate-reminder",
+          "kind": "switch",
+          "label": "开启活动提醒",
+          "icon": "notifications_active",
+          "variant": "filled",
+          "checked": true,
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "activityCreate-g4",
+      "x": 1492,
+      "y": 930,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityCreate-publish",
+          "kind": "button",
+          "label": "发布活动",
+          "icon": "send",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityManage-g1",
+      "x": 1968,
+      "y": 2916,
+      "axis": "x",
+      "items": [
+        {
+          "id": "activityManage-bar",
+          "kind": "topAppBar",
+          "label": "活动管理",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "adminDashboard",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityManage-g2",
+      "x": 1984,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityManage-info",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "12 月 3 日 16:00—18:00 · 图书馆东门\n正式报名 18 / 30 人 · 待审核 3 人 · 排队 2 人",
+          "icon": "event",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 190,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "activityManage-g3",
+      "x": 1984,
+      "y": 330,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityManage-registration",
+          "kind": "listItem",
+          "label": "报名审核",
+          "supporting": "待处理、成功、排队和未通过",
+          "icon": "fact_check",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "registrationReview",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityManage-leave",
+          "kind": "listItem",
+          "label": "请假审核",
+          "supporting": "2 条待处理",
+          "icon": "event_busy",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "leaveReview",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityManage-staff",
+          "kind": "listItem",
+          "label": "指定签到员",
+          "supporting": "从报名成功成员中选择",
+          "icon": "qr_code_scanner",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "checkinStaff",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityManage-export",
+          "kind": "listItem",
+          "label": "导出报名与签到名单",
+          "supporting": "下载 Excel 文件",
+          "icon": "download",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "exportList",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityManage-archiveManager",
+          "kind": "listItem",
+          "label": "指定回顾负责人",
+          "supporting": "从共同主办社团成员中选择",
+          "icon": "manage_accounts",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "archiveManagers",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityManage-delete",
+          "kind": "listItem",
+          "label": "删除活动",
+          "supporting": "活动开始前可用",
+          "icon": "delete",
+          "icon2": "chevron_right",
+          "variant": "filled",
+          "action": {
+            "to": "deleteActivity",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activityManage-g4",
+      "x": 1984,
+      "y": 800,
+      "axis": "y",
+      "items": [
+        {
+          "id": "activityManage-finish",
+          "kind": "button",
+          "label": "标记活动结束",
+          "icon": "flag",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "archiveManagers",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "activityManage-edit",
+          "kind": "button",
+          "label": "编辑活动",
+          "icon": "edit",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "activityCreate",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registrationReview-g1",
+      "x": 2460,
+      "y": 2916,
+      "axis": "x",
+      "items": [
+        {
+          "id": "registrationReview-bar",
+          "kind": "topAppBar",
+          "label": "报名审核",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "registrationReview-g2",
+      "x": 2476,
+      "y": 104,
+      "axis": "x",
+      "items": [
+        {
+          "id": "registrationReview-tabs",
+          "kind": "tabs",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "tabs": [
+            {
+              "label": "待处理"
+            },
+            {
+              "label": "成功"
+            },
+            {
+              "label": "排队"
+            },
+            {
+              "label": "未通过"
+            }
+          ],
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "id": "registrationReview-g3",
+      "x": 2476,
+      "y": 180,
+      "axis": "y",
+      "items": [
+        {
+          "id": "registrationReview-person1",
+          "kind": "card",
+          "label": "陈晨 · 2026120318",
+          "supporting": "计算机科学与技术 3 班 · 待处理",
+          "icon": "person",
+          "variant": "filled",
+          "size": 380,
+          "size2": 140,
+          "noImage": true
+        },
+        {
+          "id": "registrationReview-person2",
+          "kind": "card",
+          "label": "周宁 · 2026120322",
+          "supporting": "软件工程 1 班 · 待处理",
+          "icon": "person",
+          "variant": "filled",
+          "size": 380,
+          "size2": 140,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "registrationReview-g4",
+      "x": 2476,
+      "y": 500,
+      "axis": "x",
+      "items": [
+        {
+          "id": "registrationReview-approve",
+          "kind": "button",
+          "label": "通过",
+          "icon": "check",
+          "variant": "filled",
+          "size": 116,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "registrationReview-waitlist",
+          "kind": "button",
+          "label": "放入排队",
+          "icon": "format_list_numbered",
+          "variant": "tonal",
+          "size": 116,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "registrationReview-reject",
+          "kind": "button",
+          "label": "拒绝",
+          "icon": "close",
+          "variant": "outlined",
+          "size": 116,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registrationReview-g5",
+      "x": 2476,
+      "y": 610,
+      "axis": "y",
+      "items": [
+        {
+          "id": "registrationReview-note",
+          "kind": "card",
+          "label": "名额按审核顺序分配",
+          "supporting": "正式人数已满时，审核通过的多余记录进入排队名单；名额释放后按提交时间自动递补。",
+          "icon": "info",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 190,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "leaveReview-g1",
+      "x": 2952,
+      "y": 2916,
+      "axis": "x",
+      "items": [
+        {
+          "id": "leaveReview-bar",
+          "kind": "topAppBar",
+          "label": "请假审核",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "leaveReview-g2",
+      "x": 2968,
+      "y": 120,
+      "axis": "y",
+      "items": [
+        {
+          "id": "leaveReview-card",
+          "kind": "card",
+          "label": "林晓 · 2026120301",
+          "supporting": "班级：计算机科学与技术 2 班\n请假事由：当天下午有专业课程冲突",
+          "icon": "event_busy",
+          "variant": "filled",
+          "size": 380,
+          "size2": 210,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "leaveReview-g3",
+      "x": 2968,
+      "y": 380,
+      "axis": "x",
+      "items": [
+        {
+          "id": "leaveReview-approve",
+          "kind": "button",
+          "label": "同意请假",
+          "icon": "check",
+          "variant": "filled",
+          "size": 182,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "leaveReview-reject",
+          "kind": "button",
+          "label": "拒绝请假",
+          "icon": "close",
+          "variant": "outlined",
+          "size": 182,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leaveReview-g4",
+      "x": 2968,
+      "y": 500,
+      "axis": "y",
+      "items": [
+        {
+          "id": "leaveReview-note",
+          "kind": "card",
+          "label": "处理结果同步到我的记录",
+          "supporting": "请假待审核或排队中的用户，审核通过后不再允许报名通过或候补递补。",
+          "icon": "sync",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 190,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "checkinStaff-g1",
+      "x": 0,
+      "y": 3888,
+      "axis": "x",
+      "items": [
+        {
+          "id": "checkinStaff-bar",
+          "kind": "topAppBar",
+          "label": "指定签到员",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkinStaff-g2",
+      "x": 16,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinStaff-info",
+          "kind": "card",
+          "label": "从报名成功成员中选择",
+          "supporting": "签到员只能扫描自己被指定的活动，可以是其他社团成员。",
+          "icon": "qr_code_scanner",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 160,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "checkinStaff-g3",
+      "x": 16,
+      "y": 300,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinStaff-person1",
+          "kind": "checkbox",
+          "label": "陈晨 · 2026120318 · 报名成功",
+          "icon": "person",
+          "variant": "filled",
+          "checked": true
+        },
+        {
+          "id": "checkinStaff-person2",
+          "kind": "checkbox",
+          "label": "周宁 · 2026120322 · 报名成功",
+          "icon": "person",
+          "variant": "filled",
+          "checked": true
+        },
+        {
+          "id": "checkinStaff-person3",
+          "kind": "checkbox",
+          "label": "林晓 · 2026120301 · 报名成功",
+          "icon": "person",
+          "variant": "filled",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "checkinStaff-g4",
+      "x": 16,
+      "y": 520,
+      "axis": "y",
+      "items": [
+        {
+          "id": "checkinStaff-save",
+          "kind": "button",
+          "label": "保存签到员名单",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "checkinStaff-open",
+          "kind": "button",
+          "label": "打开扫码页面",
+          "icon": "qr_code_scanner",
+          "variant": "tonal",
+          "size": 380,
+          "action": {
+            "to": "scan",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exportList-g1",
+      "x": 492,
+      "y": 3888,
+      "axis": "x",
+      "items": [
+        {
+          "id": "exportList-bar",
+          "kind": "topAppBar",
+          "label": "导出名单",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "exportList-g2",
+      "x": 508,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "exportList-info",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "导出内容包含报名结果、请假结果、签到结果和签到时间。",
+          "icon": "table_chart",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "exportList-g3",
+      "x": 508,
+      "y": 320,
+      "axis": "y",
+      "items": [
+        {
+          "id": "exportList-columns",
+          "kind": "listItem",
+          "label": "报名名单 18 人",
+          "supporting": "序号、姓名、学号、班级、报名结果",
+          "icon": "group",
+          "variant": "filled"
+        },
+        {
+          "id": "exportList-attendance",
+          "kind": "listItem",
+          "label": "签到记录 16 人",
+          "supporting": "请假结果、签到结果、签到时间",
+          "icon": "fact_check",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "exportList-g4",
+      "x": 508,
+      "y": 530,
+      "axis": "y",
+      "items": [
+        {
+          "id": "exportList-download",
+          "kind": "button",
+          "label": "生成并下载 Excel",
+          "icon": "download",
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "exportList-g5",
+      "x": 526,
+      "y": 630,
+      "axis": "x",
+      "items": [
+        {
+          "id": "exportList-success",
+          "kind": "snackbar",
+          "label": "名单已生成，可以打开或下载",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "deleteActivity-g1",
+      "x": 984,
+      "y": 3888,
+      "axis": "x",
+      "items": [
+        {
+          "id": "deleteActivity-bar",
+          "kind": "topAppBar",
+          "label": "删除活动",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deleteActivity-g2",
+      "x": 1000,
+      "y": 140,
+      "axis": "y",
+      "items": [
+        {
+          "id": "deleteActivity-warning",
+          "kind": "card",
+          "label": "确认删除活动？",
+          "supporting": "活动开始前可以删除。系统会先向已同意提醒且未消耗授权的用户发送取消通知。",
+          "icon": "warning",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 220,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "deleteActivity-g3",
+      "x": 1000,
+      "y": 410,
+      "axis": "y",
+      "items": [
+        {
+          "id": "deleteActivity-users",
+          "kind": "listItem",
+          "label": "本次需要通知 12 人",
+          "supporting": "已经成功发送的用户不会重复收到",
+          "icon": "notifications_active",
+          "variant": "filled"
+        },
+        {
+          "id": "deleteActivity-storage",
+          "kind": "listItem",
+          "label": "活动照片和导出文件会保留",
+          "supporting": "仅删除活动及关联数据库记录",
+          "icon": "folder",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "deleteActivity-g4",
+      "x": 1000,
+      "y": 590,
+      "axis": "y",
+      "items": [
+        {
+          "id": "deleteActivity-confirm",
+          "kind": "button",
+          "label": "发送通知并删除",
+          "icon": "delete_forever",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "deleteFailed",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "deleteActivity-cancel",
+          "kind": "button",
+          "label": "取消",
+          "icon": "close",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deleteFailed-g1",
+      "x": 1476,
+      "y": 3888,
+      "axis": "x",
+      "items": [
+        {
+          "id": "deleteFailed-bar",
+          "kind": "topAppBar",
+          "label": "发送结果",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "deleteActivity",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deleteFailed-g2",
+      "x": 1492,
+      "y": 170,
+      "axis": "y",
+      "items": [
+        {
+          "id": "deleteFailed-card",
+          "kind": "card",
+          "label": "部分取消通知发送失败",
+          "supporting": "活动仍然保留。已成功发送的 10 位用户不会重复收到，可以稍后重试剩余用户。",
+          "icon": "error",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 220,
+          "noImage": true
+        },
+        {
+          "id": "deleteFailed-progress",
+          "kind": "linearProgress",
+          "label": "10 / 12 已发送",
+          "icon": null,
+          "variant": "filled",
+          "value": 83
+        }
+      ]
+    },
+    {
+      "id": "deleteFailed-g3",
+      "x": 1492,
+      "y": 490,
+      "axis": "y",
+      "items": [
+        {
+          "id": "deleteFailed-retry",
+          "kind": "button",
+          "label": "重试剩余通知",
+          "icon": "refresh",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "deleteActivity",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "deleteFailed-back",
+          "kind": "button",
+          "label": "稍后处理",
+          "icon": "schedule",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "activityManage",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveManagers-g1",
+      "x": 1968,
+      "y": 3888,
+      "axis": "x",
+      "items": [
+        {
+          "id": "archiveManagers-bar",
+          "kind": "topAppBar",
+          "label": "指定回顾负责人",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveManagers-g2",
+      "x": 1984,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveManagers-info",
+          "kind": "card",
+          "label": "从共同主办社团成员中选择",
+          "supporting": "负责人可以上传活动照片和填写总结。",
+          "icon": "manage_accounts",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 180,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "archiveManagers-g3",
+      "x": 1984,
+      "y": 330,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveManagers-person1",
+          "kind": "checkbox",
+          "label": "陈晨 · 摄影社 · 成员",
+          "icon": "person",
+          "variant": "filled",
+          "checked": true
+        },
+        {
+          "id": "archiveManagers-person2",
+          "kind": "checkbox",
+          "label": "周宁 · 青年志愿社 · 成员",
+          "icon": "person",
+          "variant": "filled",
+          "checked": false
+        },
+        {
+          "id": "archiveManagers-person3",
+          "kind": "checkbox",
+          "label": "林晓 · 摄影社 · 成员",
+          "icon": "person",
+          "variant": "filled",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "archiveManagers-g4",
+      "x": 1984,
+      "y": 560,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveManagers-save",
+          "kind": "button",
+          "label": "保存负责人名单",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "archiveEdit",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveEdit-g1",
+      "x": 2460,
+      "y": 3888,
+      "axis": "x",
+      "items": [
+        {
+          "id": "archiveEdit-bar",
+          "kind": "topAppBar",
+          "label": "上传活动回顾",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "archiveEdit-g2",
+      "x": 2476,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveEdit-info",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "活动已结束，可以上传照片和总结。重复上传会合并照片并更新总结。",
+          "icon": "photo_library",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "archiveEdit-g3",
+      "x": 2476,
+      "y": 320,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveEdit-photos",
+          "kind": "button",
+          "label": "选择活动照片",
+          "supporting": "本次最多 9 张，活动总计最多 30 张",
+          "icon": "add_photo_alternate",
+          "variant": "outlined",
+          "size": 380
+        },
+        {
+          "id": "archiveEdit-summary",
+          "kind": "textField",
+          "label": "活动总结",
+          "supporting": "必填，最多 5000 个字符",
+          "icon": "description",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "archiveEdit-g4",
+      "x": 2476,
+      "y": 560,
+      "axis": "y",
+      "items": [
+        {
+          "id": "archiveEdit-save",
+          "kind": "button",
+          "label": "保存活动回顾",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "archiveDetail",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "importStudents-g1",
+      "x": 2952,
+      "y": 3888,
+      "axis": "x",
+      "items": [
+        {
+          "id": "importStudents-bar",
+          "kind": "topAppBar",
+          "label": "导入大一新生名单",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "adminDashboard",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "importStudents-g2",
+      "x": 2968,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "importStudents-template",
+          "kind": "card",
+          "label": "Excel 必须包含三列",
+          "supporting": "studentId 学号、name 姓名、className 班级",
+          "icon": "table_chart",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "importStudents-g3",
+      "x": 2968,
+      "y": 320,
+      "axis": "y",
+      "items": [
+        {
+          "id": "importStudents-file",
+          "kind": "button",
+          "label": "选择 Excel 文件",
+          "icon": "upload_file",
+          "variant": "outlined",
+          "size": 380
+        },
+        {
+          "id": "importStudents-preview",
+          "kind": "listItem",
+          "label": "名单校验结果",
+          "supporting": "可导入 120 条 · 跳过 2 条 · 冲突 1 条",
+          "icon": "fact_check",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "importStudents-g4",
+      "x": 2968,
+      "y": 470,
+      "axis": "y",
+      "items": [
+        {
+          "id": "importStudents-conflict",
+          "kind": "card",
+          "label": "发现 1 条资料冲突",
+          "supporting": "学号已存在，但姓名或班级与现有资料不一致。确认后再处理。",
+          "icon": "warning",
+          "variant": "filled",
+          "size": 380,
+          "size2": 170,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "importStudents-g5",
+      "x": 2968,
+      "y": 680,
+      "axis": "y",
+      "items": [
+        {
+          "id": "importStudents-submit",
+          "kind": "button",
+          "label": "导入并生成账号",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "adminDashboard",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resetPassword-g1",
+      "x": 0,
+      "y": 4860,
+      "axis": "x",
+      "items": [
+        {
+          "id": "resetPassword-bar",
+          "kind": "topAppBar",
+          "label": "重置学生密码",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "adminDashboard",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "resetPassword-g2",
+      "x": 16,
+      "y": 130,
+      "axis": "y",
+      "items": [
+        {
+          "id": "resetPassword-info",
+          "kind": "card",
+          "label": "按学号重置密码",
+          "supporting": "密码将重置为 123456，并设置下次登录强制修改标记。",
+          "icon": "lock_reset",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 180,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "resetPassword-g3",
+      "x": 16,
+      "y": 350,
+      "axis": "y",
+      "items": [
+        {
+          "id": "resetPassword-id",
+          "kind": "textField",
+          "label": "学生学号",
+          "icon": "badge",
+          "variant": "outlined"
+        },
+        {
+          "id": "resetPassword-confirm",
+          "kind": "textField",
+          "label": "再次输入学号",
+          "supporting": "用于确认操作对象",
+          "icon": "badge",
+          "variant": "outlined"
+        }
+      ]
+    },
+    {
+      "id": "resetPassword-g4",
+      "x": 16,
+      "y": 530,
+      "axis": "y",
+      "items": [
+        {
+          "id": "resetPassword-submit",
+          "kind": "button",
+          "label": "确认重置",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "adminDashboard",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resetPassword-g5",
+      "x": 34,
+      "y": 630,
+      "axis": "x",
+      "items": [
+        {
+          "id": "resetPassword-success",
+          "kind": "snackbar",
+          "label": "密码已重置，用户下次登录需要修改",
+          "icon": null,
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "scan-g1",
+      "x": 492,
+      "y": 4860,
+      "axis": "x",
+      "items": [
+        {
+          "id": "scan-bar",
+          "kind": "topAppBar",
+          "label": "签到员扫码",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "activityManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scan-g2",
+      "x": 508,
+      "y": 110,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scan-info",
+          "kind": "card",
+          "label": "秋日校园摄影漫步",
+          "supporting": "请使用手机相机扫描成员出示的动态签到码。扫码只使用摄像头。",
+          "icon": "qr_code_scanner",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 150,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "scan-g3",
+      "x": 508,
+      "y": 290,
+      "axis": "x",
+      "items": [
+        {
+          "id": "scan-camera",
+          "kind": "camera",
+          "label": "",
+          "icon": null,
+          "variant": "filled",
+          "size": 380,
+          "size2": 420
+        }
+      ]
+    },
+    {
+      "id": "scan-g4",
+      "x": 508,
+      "y": 740,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scan-failure-link",
+          "kind": "button",
+          "label": "查看不能签到原因",
+          "icon": "help",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "scanFailure",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scanSuccess-g1",
+      "x": 984,
+      "y": 4860,
+      "axis": "x",
+      "items": [
+        {
+          "id": "scanSuccess-bar",
+          "kind": "topAppBar",
+          "label": "签到结果",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "scan",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scanSuccess-g2",
+      "x": 1000,
+      "y": 170,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scanSuccess-card",
+          "kind": "card",
+          "label": "陈晨签到成功",
+          "supporting": "学号：2026120318\n签到时间：2026 年 12 月 3 日 16:06\n方式：扫描动态签到码",
+          "icon": "check_circle",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 230,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "scanSuccess-g3",
+      "x": 1000,
+      "y": 470,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scanSuccess-sync",
+          "kind": "card",
+          "label": "成员页面已同步",
+          "supporting": "成员可以在我的记录中看到签到结果。",
+          "icon": "sync",
+          "variant": "filled",
+          "size": 380,
+          "size2": 140,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "scanSuccess-g4",
+      "x": 1000,
+      "y": 660,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scanSuccess-continue",
+          "kind": "button",
+          "label": "继续扫描",
+          "icon": "qr_code_scanner",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "scan",
+            "transition": "slide"
+          }
+        },
+        {
+          "id": "scanSuccess-records",
+          "kind": "button",
+          "label": "查看成员记录",
+          "icon": "fact_check",
+          "variant": "text",
+          "size": 380,
+          "action": {
+            "to": "registrations",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scanFailure-g1",
+      "x": 1476,
+      "y": 4860,
+      "axis": "x",
+      "items": [
+        {
+          "id": "scanFailure-bar",
+          "kind": "topAppBar",
+          "label": "不能签到",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "scan",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scanFailure-g2",
+      "x": 1492,
+      "y": 120,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scanFailure-card",
+          "kind": "card",
+          "label": "这位成员暂时不能签到",
+          "supporting": "页面会显示具体原因，不展示内部错误码。",
+          "icon": "cancel",
+          "variant": "tonal",
+          "size": 380,
+          "size2": 150,
+          "noImage": true
+        }
+      ]
+    },
+    {
+      "id": "scanFailure-g3",
+      "x": 1492,
+      "y": 300,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scanFailure-expired",
+          "kind": "listItem",
+          "label": "签到码已过期",
+          "supporting": "请让成员刷新签到码后再试",
+          "icon": "schedule",
+          "variant": "filled"
+        },
+        {
+          "id": "scanFailure-notapproved",
+          "kind": "listItem",
+          "label": "没有报名成功",
+          "supporting": "待审核、排队中或未通过均不能签到",
+          "icon": "info",
+          "variant": "filled"
+        },
+        {
+          "id": "scanFailure-leave",
+          "kind": "listItem",
+          "label": "请假已经通过",
+          "supporting": "保留名额，但失去签到资格",
+          "icon": "event_busy",
+          "variant": "filled"
+        },
+        {
+          "id": "scanFailure-repeat",
+          "kind": "listItem",
+          "label": "已经签到",
+          "supporting": "同一成员不能重复签到",
+          "icon": "check_circle",
+          "variant": "filled"
+        },
+        {
+          "id": "scanFailure-staff",
+          "kind": "listItem",
+          "label": "当前签到员没有权限",
+          "supporting": "签到员只能扫描自己被指定的活动",
+          "icon": "shield",
+          "variant": "filled"
+        },
+        {
+          "id": "scanFailure-status",
+          "kind": "listItem",
+          "label": "活动尚未开始或已经结束",
+          "supporting": "仅活动进行中可以签到",
+          "icon": "event",
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "scanFailure-g4",
+      "x": 1492,
+      "y": 780,
+      "axis": "y",
+      "items": [
+        {
+          "id": "scanFailure-retry",
+          "kind": "button",
+          "label": "继续扫描",
+          "icon": "refresh",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "scan",
+            "transition": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubCreate-g1",
+      "x": 1968,
+      "y": 4860,
+      "axis": "x",
+      "items": [
+        {
+          "id": "clubCreate-bar",
+          "kind": "topAppBar",
+          "label": "新建社团",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "actions": {
+            "icon": {
+              "to": "clubsManage",
+              "transition": "slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "clubCreate-g2",
+      "x": 1984,
+      "y": 150,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubCreate-name",
+          "kind": "textField",
+          "label": "社团名称",
+          "icon": "groups",
+          "variant": "outlined"
+        },
+        {
+          "id": "clubCreate-description",
+          "kind": "textField",
+          "label": "社团简介",
+          "supporting": "介绍社团方向和日常活动",
+          "icon": "description",
+          "variant": "outlined"
+        },
+        {
+          "id": "clubCreate-status",
+          "kind": "select",
+          "label": "社团状态",
+          "icon": "toggle_on",
+          "variant": "outlined",
+          "tabs": [
+            {
+              "label": "招募中"
+            },
+            {
+              "label": "暂停招募"
+            }
+          ],
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "id": "clubCreate-g3",
+      "x": 1984,
+      "y": 470,
+      "axis": "y",
+      "items": [
+        {
+          "id": "clubCreate-save",
+          "kind": "button",
+          "label": "保存社团",
+          "icon": "check",
+          "variant": "filled",
+          "size": 380,
+          "action": {
+            "to": "clubsManage",
+            "transition": "slide"
+          }
+        }
+      ]
+    }
+  ]
+}

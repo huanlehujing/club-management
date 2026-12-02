@@ -1,0 +1,42 @@
+.code-page {
+  padding-top: 40rpx;
+}
+
+.code-card {
+  text-align: center;
+}
+
+.qr-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+
+.qr-image {
+  width: 460rpx;
+  height: 460rpx;
+  background: #fff;
+}
+
+.countdown {
+  margin-top: 12rpx;
+  color: #3f7355;
+  font-size: 26rpx;
+}
+
+.countdown.is-urgent {
+  color: #b0463c;
+}
+
+.code-hint {
+  margin: 24rpx 0;
+  text-align: left;
+}
+
+.checked-notice {
+  margin-top: 20rpx;
+}
+
+.button-hover {
+  opacity: 0.82;
+}

@@ -1,0 +1,35 @@
+.staff-hint {
+  margin-bottom: 20rpx;
+}
+
+.person-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0f3f1;
+}
+
+.person-row:last-child {
+  border-bottom: 0;
+}
+
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 18rpx;
+  border: 2rpx solid #b9c8be;
+  border-radius: 10rpx;
+  color: #fff;
+  text-align: center;
+  line-height: 36rpx;
+  flex-shrink: 0;
+}
+
+.checkbox.is-checked {
+  border-color: #3f7355;
+  background: #3f7355;
+}
+
+.button-hover {
+  opacity: 0.8;
+}

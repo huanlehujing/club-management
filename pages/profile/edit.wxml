@@ -1,0 +1,20 @@
+<view class="ui-page">
+  <view class="card">
+    <view class="card-title">个人资料</view>
+    <view class="field">
+      <label class="field-label">姓名</label>
+      <input class="input" value="{{name}}" placeholder="请输入姓名" bindinput="onNameInput" maxlength="24" />
+    </view>
+    <view class="field">
+      <label class="field-label">学号</label>
+      <input class="input" value="{{studentId}}" placeholder="请输入学号" bindinput="onStudentIdInput" maxlength="32" />
+    </view>
+    <view class="field">
+      <label class="field-label">班级</label>
+      <input class="input" value="{{className}}" placeholder="请输入班级" bindinput="onClassInput" maxlength="40" />
+    </view>
+    <view class="muted profile-hint">修改学号后，登录账号也会一起改变。微信绑定和社团身份不能在这里修改。</view>
+    <view wx:if="{{error}}" class="error-box">{{error}}</view>
+    <view class="btn-primary btn-block" bindtap="onSubmit" hover-class="button-hover">{{busy ? '正在保存…' : '保存资料'}}</view>
+  </view>
+</view>

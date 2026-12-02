@@ -1,0 +1,151 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-orb hero-orb-one"></view>
+    <view class="hero-orb hero-orb-two"></view>
+    <view class="hero-content">
+      <view class="hero-kicker">校园生活</view>
+      <view class="hero-title">发现感兴趣的校园活动</view>
+      <view class="hero-description">不加入社团，也可以跨社报名</view>
+    </view>
+  </view>
+
+  <view class="search-bar">
+    <view class="search-icon"></view>
+    <input class="search-input" placeholder="搜索活动标题、内容或地点" placeholder-class="search-placeholder" value="{{searchValue}}" bindinput="onSearchInput" confirm-type="search" />
+    <view wx:if="{{searchValue}}" class="search-clear" bindtap="onSearchClear">×</view>
+  </view>
+
+  <view class="content">
+    <view class="filter-section">
+      <view class="section-heading">
+        <text class="section-title">按主办社团筛选</text>
+        <text class="section-caption">{{clubs.length}} 个社团</text>
+      </view>
+      <scroll-view class="club-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="filter-row">
+          <view
+            wx:for="{{clubFilters}}"
+            wx:key="id"
+            class="filter-chip {{selectedClubId === item.id ? 'is-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onClubTap"
+            hover-class="chip-hover"
+            hover-stay-time="80"
+          >
+            <view wx:if="{{item.id}}" class="chip-dot" style="background: {{item.color}};"></view>
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view wx:if="{{clubError}}" class="inline-error" bindtap="onRetryClubs" hover-class="view-hover">
+        <text>{{clubError}}</text>
+        <text class="inline-error-action">重试</text>
+      </view>
+    </view>
+
+    <view wx:if="{{refreshing}}" class="refresh-progress"></view>
+
+    <view class="list-heading">
+      <view class="list-heading-main">
+        <text class="list-title">{{selectedClubName}}</text>
+        <text class="list-count">{{total}} 场活动</text>
+      </view>
+      <text class="list-hint">按开始时间排序</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="skeleton-list">
+      <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="skeleton-card">
+        <view class="skeleton-line skeleton-line-short"></view>
+        <view class="skeleton-line skeleton-line-title"></view>
+        <view class="skeleton-line"></view>
+        <view class="skeleton-line skeleton-line-medium"></view>
+        <view class="skeleton-footer">
+          <view class="skeleton-line skeleton-line-medium"></view>
+          <view class="skeleton-pill"></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{error && !activities.length}}" class="state-card">
+      <view class="state-icon state-icon-error">!</view>
+      <view class="state-title">活动加载失败</view>
+      <view class="state-description">{{error}}</view>
+      <view class="primary-button" bindtap="onRetryActivities" hover-class="button-hover">重新加载</view>
+    </view>
+
+    <view wx:elif="{{!activities.length}}" class="state-card">
+      <view class="state-icon">活</view>
+      <view class="state-title">{{keyword ? '没有找到相关活动' : '暂时没有活动'}}</view>
+      <view class="state-description">{{keyword ? '换个关键词试试，或清空搜索查看全部活动。' : '可以切换到其他社团看看，或稍后刷新页面。'}}</view>
+      <view wx:if="{{keyword}}" class="secondary-button" bindtap="onSearchClear" hover-class="button-hover">清空搜索</view>
+      <view wx:else class="secondary-button" bindtap="onRetryActivities" hover-class="button-hover">刷新活动</view>
+    </view>
+
+    <block wx:else>
+      <view wx:if="{{error}}" class="load-more-error" bindtap="onRetryActivities" hover-class="view-hover">
+        <text>{{error}}</text>
+        <text class="load-more-error-action">点击重试</text>
+      </view>
+
+      <view class="activity-list">
+        <view wx:for="{{activities}}" wx:key="id" class="activity-card" data-id="{{item.id}}" bindtap="onActivityTap">
+          <view class="card-top">
+            <view class="club-avatar">{{item.clubInitial}}</view>
+            <view class="card-heading">
+              <view class="card-title">{{item.title}}</view>
+              <view class="card-clubs">
+                <text wx:for="{{item.clubNames}}" wx:for-item="clubName" wx:key="*this" class="club-tag">{{clubName}}</text>
+              </view>
+            </view>
+            <view class="status-badge status-{{item.statusTone}}">{{item.statusText}}</view>
+          </view>
+
+          <view wx:if="{{item.contentPreview}}" class="card-summary">{{item.contentPreview}}</view>
+
+          <view class="meta-list">
+            <view class="meta-row">
+              <view class="meta-icon meta-icon-time"></view>
+              <text class="meta-text">{{item.startTimeText}}</text>
+            </view>
+            <view class="meta-row">
+              <view class="meta-icon meta-icon-location"></view>
+              <text class="meta-text">{{item.location}}</text>
+            </view>
+          </view>
+
+          <view class="capacity-section">
+            <view class="capacity-row">
+              <view class="capacity-copy">
+                <text class="capacity-number">{{item.approvedSignupCount}}</text>
+                <text class="capacity-total"> / {{item.maxParticipants}} 人已报名</text>
+              </view>
+              <text class="capacity-state {{item.hasCapacity ? '' : 'is-unavailable'}}">{{item.capacityText}}</text>
+            </view>
+            <view class="progress-track">
+              <view class="progress-fill" style="width: {{item.capacityPercent}}%;"></view>
+            </view>
+            <view class="card-footer">
+              <text>报名截止 {{item.deadlineText}}</text>
+              <text wx:if="{{item.showArchiveHint}}" class="archive-hint">活动回顾已开放</text>
+              <text wx:elif="{{item.needApproval}}" class="approval-hint">报名需审核</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="load-more">
+        <block wx:if="{{loadingMore}}">
+          <view class="loading-dot"></view>
+          <text>正在加载更多活动</text>
+        </block>
+        <block wx:elif="{{hasMore}}">
+          <text>上拉加载更多</text>
+        </block>
+        <block wx:else>
+          <text>已经显示全部活动</text>
+        </block>
+      </view>
+    </block>
+  </view>
+
+</view>

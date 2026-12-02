@@ -1,0 +1,30 @@
+<view class="ui-page login-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">社团管理</view>
+    <view class="ui-hero-sub">用学号登录，参加全校活动</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <label class="field-label">学号</label>
+      <input class="input" placeholder="请输入学号" value="{{studentId}}" bindinput="onStudentIdInput" />
+    </view>
+    <view class="field">
+      <label class="field-label">密码</label>
+      <input class="input" password placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+    </view>
+    <view wx:if="{{error}}" class="error-box">{{error}}</view>
+    <view class="btn-primary btn-block" bindtap="onLoginTap" hover-class="button-hover">{{busy ? "正在登录…" : "登录"}}</view>
+    <view class="muted login-tip">忘记密码请联系社团管理员重置，重置后重新登录并修改密码。</view>
+  </view>
+
+  <view class="card">
+    <picker mode="selector" range="{{envNames}}" value="{{envIndex}}" bindchange="onEnvChange">
+      <view class="picker-view">
+        <text>当前数据</text>
+        <text class="env-value">{{envName}} ›</text>
+      </view>
+    </picker>
+    <view class="muted env-hint">正式数据与演示数据分开保存登录状态，切换后需要重新登录。</view>
+  </view>
+</view>

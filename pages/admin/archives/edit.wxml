@@ -1,0 +1,40 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">上传活动回顾</view>
+    <view class="ui-hero-sub">{{title || '正在加载…'}}</view>
+  </view>
+
+  <view wx:if="{{error}}" class="error-box">{{error}}</view>
+  <view wx:if="{{notice}}" class="notice">{{notice}}</view>
+  <view wx:if="{{!canEdit && title}}" class="notice">只有活动结束后，且你是主办社团管理员、超级管理员或回顾负责人时才能上传。</view>
+
+  <view class="card">
+    <view class="card-title">活动总结</view>
+    <textarea class="textarea" placeholder="写写这次活动的收获和亮点，最多 5000 字" value="{{summary}}" bindinput="onSummaryInput" maxlength="5000" />
+  </view>
+
+  <view class="card">
+    <view class="card-title">已有照片（点击可取消保留）</view>
+    <view wx:if="{{!existingPhotos.length}}" class="muted">还没有上传过照片</view>
+    <view class="photo-grid">
+      <view wx:for="{{existingPhotos}}" wx:key="fileId" class="photo-cell {{item.checked ? '' : 'is-unchecked'}}" data-index="{{index}}" bindtap="onToggleKeep" hover-class="button-hover">
+        <image wx:if="{{item.path}}" class="photo" src="{{item.path}}" mode="aspectFill" />
+        <view wx:else class="photo photo-placeholder">照</view>
+        <view class="photo-mark">{{item.checked ? '✓' : '×'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">新增照片（最多 9 张）</view>
+    <view class="btn-secondary btn-block" bindtap="onChoosePhoto" hover-class="button-hover">选择照片</view>
+    <view class="photo-grid new-grid">
+      <view wx:for="{{newPhotos}}" wx:key="*this" class="photo-cell" hover-class="button-hover">
+        <image class="photo" src="{{item}}" mode="aspectFill" />
+        <view class="photo-mark remove-mark" data-index="{{index}}" bindtap="onRemoveNew">×</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-primary btn-block" bindtap="onSave" hover-class="button-hover">{{busy ? '正在保存…' : '保存回顾'}}</view>
+</view>

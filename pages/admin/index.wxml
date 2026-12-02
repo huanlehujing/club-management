@@ -1,0 +1,42 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">管理后台</view>
+    <view class="ui-hero-sub">{{isSuperAdmin ? '超级管理员' : '社团管理员'}} · 共 {{activities.length}} 场可管理活动</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">快捷入口</view>
+    <view class="btn-row">
+      <view class="btn-primary btn-small" data-url="/pages/admin/activity/edit" bindtap="onNavigate" hover-class="button-hover">发布活动</view>
+      <view wx:if="{{adminClubs.length}}" class="btn-secondary btn-small" data-url="/pages/admin/membership-requests" bindtap="onNavigate" hover-class="button-hover">入社申请</view>
+    </view>
+  </view>
+
+  <view wx:if="{{adminClubs.length}}" class="card">
+    <view class="card-title">我管理的社团</view>
+    <view wx:for="{{adminClubs}}" wx:key="clubId" class="entry" data-id="{{item.clubId}}" bindtap="onRequestsTap" hover-class="entry-hover">
+      <text>{{item.name}}</text>
+      <text class="entry-arrow">查看申请 ›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">正在加载…</view>
+  <view wx:elif="{{error}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+
+  <view class="section-title">可管理的活动</view>
+  <view wx:if="{{!loading && !error && !activities.length}}" class="empty-state">还没有可管理的活动</view>
+
+  <view wx:for="{{activities}}" wx:key="id" class="list-item">
+    <view class="item-top">
+      <view class="list-item-title">{{item.title}}</view>
+      <text class="tag {{item.badge.tone === 'live' ? '' : 'tag-warn'}}">{{item.badge.text}}</text>
+    </view>
+    <view class="list-item-meta">{{item.startTimeText}} · {{item.location}}</view>
+    <view class="action-grid">
+      <view class="action-btn" data-id="{{item.id}}" data-url="/pages/admin/activity/edit?id={{item.id}}" bindtap="onActivityAction">编辑</view>
+      <view class="action-btn" data-id="{{item.id}}" data-url="/pages/admin/registrations/review?id={{item.id}}" bindtap="onActivityAction">审核</view>
+      <view class="action-btn" data-id="{{item.id}}" data-url="/pages/admin/checkin-staff?id={{item.id}}" bindtap="onActivityAction">人员</view>
+      <view class="action-btn" data-id="{{item.id}}" data-url="/pages/admin/archives/edit?activityId={{item.id}}" bindtap="onActivityAction">回顾</view>
+    </view>
+  </view>
+</view>

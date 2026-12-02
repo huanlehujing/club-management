@@ -1,0 +1,31 @@
+<view class="ui-page">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'clubs' ? 'is-active' : ''}}" data-tab="clubs" bindtap="onTabTap">我的社团</view>
+    <view class="tab {{activeTab === 'requests' ? 'is-active' : ''}}" data-tab="requests" bindtap="onTabTap">申请记录</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">正在加载…</view>
+  <view wx:elif="{{error}}" class="error-box" bindtap="onRetry">{{error}}，点击重试</view>
+
+  <block wx:elif="{{activeTab === 'clubs'}}">
+    <view wx:if="{{!memberships.length}}" class="empty-state">
+      <view class="empty-title">还没有加入社团</view>
+      <view>不加入社团也可以报名活动。</view>
+      <view class="btn-secondary btn-small empty-btn" bindtap="onClubsTap">去社团目录看看</view>
+    </view>
+    <view wx:for="{{memberships}}" wx:key="clubId" class="list-item" data-id="{{item.clubId}}" bindtap="onClubTap" hover-class="item-hover">
+      <view class="list-item-title">{{item.name}}</view>
+      <view class="list-item-meta">{{item.description || '暂无简介'}}</view>
+      <view class="tag role-tag">{{item.roleText}}</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{!requests.length}}" class="empty-state">还没有提交过入社申请</view>
+    <view wx:for="{{requests}}" wx:key="id" class="list-item">
+      <view class="list-item-title">{{item.name}}</view>
+      <view class="list-item-meta">{{item.submitText}} 提交</view>
+      <view class="tag {{item.status === 'approved' ? '' : item.status === 'pending' ? 'tag-warn' : 'tag-danger'}}">{{item.statusText}}</view>
+    </view>
+  </block>
+</view>

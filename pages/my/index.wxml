@@ -1,0 +1,40 @@
+<view class="ui-page">
+  <view class="ui-hero">
+    <view class="ui-hero-title">{{account ? account.name : '我的'}}</view>
+    <view class="ui-hero-sub">{{account ? '学号 ' + account.studentId + ' · ' + (account.className || '未填班级') : '正在加载账号信息'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">常用功能</view>
+    <view class="entry" data-url="/pages/my/clubs" bindtap="onNavigate" hover-class="entry-hover">
+      <text>我的社团</text><text class="entry-arrow">›</text>
+    </view>
+    <view class="entry" data-url="/pages/my/registrations" bindtap="onNavigate" hover-class="entry-hover">
+      <text>我的报名</text><text class="entry-arrow">›</text>
+    </view>
+    <view class="entry" data-url="/pages/profile/edit" bindtap="onNavigate" hover-class="entry-hover">
+      <text>个人资料</text><text class="entry-arrow">›</text>
+    </view>
+    <view wx:if="{{isAdmin}}" class="entry" data-url="/pages/admin/index" bindtap="onNavigate" hover-class="entry-hover">
+      <text>管理后台</text><text class="entry-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">数据环境</view>
+    <picker mode="selector" range="{{envNames}}" value="{{envIndex}}" bindchange="onEnvChange">
+      <view class="picker-view">
+        <text>当前使用</text>
+        <text class="env-value">{{envName}} ›</text>
+      </view>
+    </picker>
+    <view class="field custom-field">
+      <label class="field-label">自定义后端地址（真机调试用，可留空）</label>
+      <input class="input" placeholder="例如 http://192.168.1.10:8787" value="{{customInput}}" bindinput="onCustomInput" />
+    </view>
+    <view class="btn-secondary btn-small" bindtap="onSaveCustom" hover-class="button-hover">保存地址</view>
+    <view wx:if="{{customBase}}" class="muted custom-note">当前生效：{{customBase}}</view>
+  </view>
+
+  <view class="btn-danger btn-block" bindtap="onLogout" hover-class="button-hover">退出登录</view>
+</view>
