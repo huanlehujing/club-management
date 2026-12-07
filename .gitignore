@@ -1,3 +1,46 @@
+# 依赖目录
 node_modules/
+
+# 本地助手工具数据
 .workbuddy/
+
+# 环境变量与密钥：只保留模板文件
+.env
+.env.*
+!.env.example
+
+# 微信开发者工具的本地个人配置
 project.private.config.json
+
+# 数据库文件（正式库、演示库、临时副本）
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# 运行时生成的数据与文件
+uploads/
+backups/
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 证书与私钥
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# 操作系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

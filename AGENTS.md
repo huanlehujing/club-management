@@ -13,7 +13,7 @@
 
 ## 本地运行与访问地址
 
-- 正式服务：http://localhost:8787 （数据库 `server/data/club.db`，管理员学号 `2216460076`）
+- 正式服务：http://localhost:8787 （数据库 `server/data/club.db`，管理员学号见本机记录，不写入仓库）
 - 演示服务：http://localhost:8788 （数据库 `server/data-demo`，账号见下表）
 - 同一局域网内的手机访问：http://10.52.64.96:8787 （电脑防火墙需放行 Node）
 
